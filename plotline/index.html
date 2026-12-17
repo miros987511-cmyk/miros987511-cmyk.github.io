@@ -124,11 +124,12 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
 @media(max-width:900px){.hbar .wrap{grid-template-columns:1fr 1fr}.hbar .wrap>div:nth-child(3){border-left:0}.hbar .wrap>div{justify-content:flex-start}}
 </style>
 <header class="hero" id="top">
-  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="wall" id="wall" aria-hidden="true"></div><div class="hfade" aria-hidden="true"></div>
   <div class="hin wrap">
     <div class="mono eyebrow">AI series studio · for <span id="rot">wellness</span> brands</div>
     <h1 id="h1"><span class="w"><span style="--d:.1s">Series</span></span> <span class="w"><span style="--d:.18s">they</span></span> <span class="w"><span class="it acc" style="--d:.26s">binge.</span></span><br><span class="w"><span style="--d:.34s">Products</span></span> <span class="w"><span style="--d:.42s">they</span></span> <span class="w"><span class="it acc" style="--d:.5s">buy.</span></span></h1>
-    <p class="lead" data-r style="--d:.6s">Vertical AI mini-drama series with your product written into the plot. Viewers stay for the story; the ad arrives only in the last scene. Plus UGC ads, game worlds and motion, every week.</p>
+    <p class="lead lm" data-r style="--d:.6s">AI mini-drama series with your product written into the plot.</p>
+    <p class="lead ld" data-r style="--d:.6s">Vertical AI mini-drama series with your product written into the plot. Viewers stay for the story; the ad arrives only in the last scene. Plus UGC ads, game worlds and motion, every week.</p>
     <div class="ctas" data-r style="--d:.7s"><a class="btn p" href="#contact">Start a pilot week · $950 <i>→</i></a><a class="btn" href="#work">▶ See the work</a></div>
   </div>
   <div class="hbar"><button type="button" class="now" id="now"><span class="th"><video id="nowv" muted loop playsinline autoplay></video></span><span><span class="k mono"><i></i>Now streaming</span><b id="nowt">60 Days · trailer</b><span class="bar"><i id="nowb"></i></span></span></button><div class="wrap">
@@ -248,7 +249,7 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
   <div class="sh"><div><div class="mono eyebrow" data-r>Selected work · five formats</div><h2 data-r>Five formats. <span class="it acc">One</span> studio.</h2></div><p data-r>Hover a stack to fan it out. Click to lay out every video, then switch formats from the side. Each video plays with sound.</p></div>
   <div class="fxp" id="fxp">
     <div class="stacks" id="stacks"></div>
-    <div class="fxo"><div class="rail" id="rail"></div><div class="gal" id="gal"></div></div>
+    <div class="fxo"><div class="rail" id="rail"></div><div class="fchips" id="fchips" role="tablist" aria-label="Formats"></div><div class="gal" id="gal"></div></div>
   </div>
   <p class="nda" data-r><b>Most client work is under NDA.</b> Private samples for your category on request.</p>
 </div></section>
@@ -547,6 +548,101 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
 </div></section>
 </main>
 
+<style>
+.lm,.hfade,.fchips,.bgv,.plus{display:none}
+@media(max-width:760px){
+ /* nav: logo · cta · menu at the right edge */
+ .logo{margin-right:auto}.pill .btn{order:2}.burg{order:3;margin-left:0}
+ .pill .btn{min-height:44px;padding:0 16px}
+ /* hero */
+ .hero{min-height:88svh;padding-top:96px}
+ .hero .ld,.hero .ctas,.hbar{display:none}
+ .lm{display:block}.hero .lead{margin:18px auto 0;font-size:17px;max-width:20em}
+ .hin{margin-block:auto}
+ .hfade{display:block;position:absolute;left:0;right:0;bottom:0;height:38%;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(7,7,8,.85) 60%,var(--bg))}
+ .mq{background:var(--bg)}
+ /* centered heads */
+ section{padding-block:56px}
+ .sh{flex-direction:column;align-items:center;text-align:center;margin-bottom:26px}.sh p{margin-inline:auto;font-size:16px}
+ .fqh,.fin{text-align:center}
+ /* anatomy */
+ .aph{display:none}.anat2{display:block}
+ .anat{padding:18px;border-radius:22px}.anat .top{justify-content:center;flex-direction:column;align-items:center;text-align:center}
+ .bts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:18px -18px 0;padding:0 18px 6px;scrollbar-width:none}.bts::-webkit-scrollbar{display:none}
+ .bt{flex:0 0 78%;scroll-snap-align:center;text-align:center;transform:none!important}.bt b{font-size:24px}.bt p{font-size:14.5px}
+ /* work: format cards with video background */
+ .stacks{grid-template-columns:1fr;gap:12px}
+ .stk{position:relative;overflow:hidden;min-height:150px;padding:0;display:flex;align-items:flex-end;justify-content:center;border-radius:22px;transform:none!important}
+ .stk .hdr,.stk .pile,.stk p,.stk .go{display:none}
+ .stk .bgv{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+ .stk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,8,.1),rgba(7,7,8,.75))}
+ .stk .ft{position:relative;z-index:1;width:100%;justify-content:center;padding:18px}.stk .ft>span{text-align:center}
+ .stk h3{font-size:30px}
+ /* opened format: sticky chips + swipe pages of 4 */
+ .rail{display:none!important}
+ .fchips{display:flex;position:sticky;top:76px;z-index:20;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:10px 16px;background:linear-gradient(180deg,var(--bg) 70%,transparent);scrollbar-width:none}.fchips::-webkit-scrollbar{display:none}
+ .fchips button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#111114;color:var(--mute);font-weight:700;font-size:14.5px;white-space:nowrap;cursor:pointer}
+ .fchips .ch small{font:600 11px var(--mono);margin-left:7px;opacity:.7}
+ .fchips .ch.on{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+ .fchips .fx{width:44px;padding:0;background:var(--acc);color:var(--ink);border-color:var(--acc);font-size:16px}
+ .gh{display:none}
+ .grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:calc(50% - 5px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .grid::-webkit-scrollbar{display:none}.grid .gc{scroll-snap-align:none}
+ .grid .gc:nth-child(4n+1),.grid.w .gc:nth-child(2n+1){scroll-snap-align:start}
+ .grid.w{grid-template-rows:repeat(2,auto);grid-auto-columns:100%}
+ .gc .cp b{font-size:14px}.gc .cp small{font-size:12px}.gc .pb{width:34px;height:34px}
+ .gdots{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mute)}
+ .gdots .dd{display:flex;gap:6px}.gdots i{width:7px;height:7px;border-radius:50%;background:#33333a;transition:width .3s,background .3s}.gdots i.on{width:20px;border-radius:4px;background:var(--acc)}
+ .nda{text-align:center}
+ /* why: tap to expand */
+ .why{gap:10px}.wy{padding:18px 54px 18px 18px;gap:6px;cursor:pointer}
+ .wy .viz,.wy p,.sband p,.nc q{display:none}
+ .wy.open .viz,.wy.open p,.sband>div.open p,.nc.open q{display:block;animation:fdin .4s var(--ease)}
+ .wy b{font-size:26px}
+ .tg{position:relative}
+ .plus{display:grid;position:absolute;right:14px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);place-items:center;font-style:normal;font-size:18px;color:var(--fg);transition:transform .4s var(--ease),background .3s}
+ .open>.plus{transform:rotate(45deg);background:var(--acc);color:var(--ink);border-color:var(--acc)}
+ .wy.open>.plus,.nc.open>.plus{top:24px;margin-top:0}
+ .sband{grid-template-columns:repeat(3,minmax(0,1fr))}.sband>div{border-top:0!important;border-left:1px solid var(--line)!important;padding:16px 6px 46px;cursor:pointer}.sband>div:first-child{border-left:0!important}
+ .sband b{font-size:38px}.sband .plus{top:auto;bottom:10px;right:50%;margin:0 -16px 0 0;width:28px;height:28px}
+ .sband>div.open{grid-column:1/-1;order:-1;border-left:0!important}
+ .niche{grid-template-columns:1fr;gap:8px}.nc{grid-template-columns:44px 1fr;grid-template-rows:auto;align-items:center;padding:12px 54px 12px 12px;gap:12px;cursor:pointer}
+ .nc b{font-size:20px}.nc.open q{grid-column:1/-1}
+ @keyframes fdin{from{opacity:0;transform:translateY(-6px)}}
+ /* process: vertical timeline */
+ .pipe{border:0;background:none;padding:0}.rule{display:none}
+ .stages{display:grid;grid-template-columns:1fr;gap:0;position:relative;padding-left:34px}
+ .stages::before,.stages::after{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:2px;background:var(--line)}
+ .stages::after{background:linear-gradient(180deg,var(--acc),var(--acc2));box-shadow:0 0 12px var(--acc);bottom:auto;height:calc(var(--p,0)*(100% - 24px))}
+ .sg{position:relative;border:1px solid transparent;background:none;padding:14px 16px;margin:4px 0;opacity:.4;transform:none!important;box-shadow:none!important;gap:6px;transition:opacity .5s,background .5s,border-color .5s}
+ .sg.on,.sg.done{opacity:.4;border-color:transparent;background:none}
+ .sg.lit{opacity:1}.sg.lit:last-child,.sg.lit:has(+.sg:not(.lit)){background:#151518;border-color:var(--line)}
+ .sg .mk{display:none}
+ .sg::before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:50%;border:2px solid #3a3a40;background:var(--bg);transition:all .4s}
+ .sg.lit::before{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,77,46,.15),0 0 14px var(--acc)}
+ .sg b{font:700 22px/1.15 var(--body);text-transform:none}.sg p{font-size:15px}
+ /* pricing: swipe one plan at a time */
+ .prc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:6px 16px 10px;scrollbar-width:none}.prc::-webkit-scrollbar{display:none}
+ .prc .slot{flex:0 0 84%;scroll-snap-align:center}
+ .card{transform:none!important}.cin{padding:20px;text-align:center}
+ .card .tag{justify-content:center;flex-wrap:wrap}.card h3{margin-top:10px;font-size:26px}.card .pr{justify-content:center;font-size:60px}
+ .card .per{min-height:0;font-size:15px}.card ul{margin-top:14px;padding-top:12px;font-size:14.5px;text-align:left}
+ /* calculator: compact, fits one screen */
+ .calc{margin-top:14px;border-radius:22px}
+ .cl{padding:16px;gap:14px}.cl h3{display:none}.clh{justify-content:center}.clh>div:first-child{display:none}
+ .seg2{width:100%}.seg2 button{flex:1;padding:0 8px}
+ .seg button small{display:none}.seg button{min-height:44px;font-size:14px}
+ #cm>div:nth-child(2){display:none}
+ .fl .val{font-size:26px}
+ .togs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tog{padding:10px 8px;flex-direction:column;justify-content:center;text-align:center;gap:6px}.tog small{display:none}.tog b{font-size:13px}
+ .cr{padding:18px 16px;gap:10px;text-align:center;align-items:center}.cr::before{display:none}
+ .total{font-size:64px}.lines div:not(:first-child),.cnote{display:none}.lines{width:100%}
+ .cr .btn{align-self:stretch}
+ /* faq, contact, footer */
+ footer p{overflow-wrap:anywhere}footer .btn{white-space:nowrap}
+ .ach b{font-size:19px}.ask{flex-direction:column;text-align:center}
+}
+</style>
 <footer><div class="wrap"><div class="fgrid">
   <div><span class="mono k">Studio</span><p>AI video production for brands. Warsaw, working with US teams.</p></div>
   <div><span class="mono k">Explore</span><p><a href="#work">Work</a><br><a href="#who">Why series</a><br><a href="#how">Process</a><br><a href="#pricing">Pricing</a></p></div>
@@ -561,7 +657,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
 <script>
 (function(){
 'use strict';
-const reduce=false,hoverable=matchMedia('(hover:hover) and (pointer:fine)').matches,small=innerWidth<760;
+const MOB=matchMedia('(max-width:760px)').matches,reduce=false,hoverable=matchMedia('(hover:hover) and (pointer:fine)').matches,small=innerWidth<760;
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)};
 const f$=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -602,20 +698,23 @@ const B=[{n:'Cold open',s:0,e:8,c:'#ff4d2e',t:'0–8s',d:'Start at the peak of t
 {n:'The twist',s:55,e:90,c:'#ffd6aa',t:'55–90s',d:'The secret turns out to be the problem your product solves.'},
 {n:'Product moment',s:90,e:120,c:'#efeeea',t:'90–120s',d:'A character recommends it from their own life. Then a clear call to action.'}];
 $('#tl').insertAdjacentHTML('afterbegin',B.map(b=>`<div class="mono" style="width:${(b.e-b.s)/1.2}%;background:${b.c}">${b.n}</div>`).join(''));
-$('#bts').innerHTML=B.map((b,i)=>`<div class="bt" id="bt${i}" style="--c:${b.c}"><span class="k mono">${b.t}</span><b>${b.n}</b><p>${b.d}</p></div>`).join('');
+const BM=['Open at the peak of the conflict.','Every clue reads two ways.','The secret is the problem your product solves.','A character recommends it. Then the CTA.'];
+$('#bts').innerHTML=B.map((b,i)=>`<div class="bt" id="bt${i}" style="--c:${b.c}"><span class="k mono">${b.t}</span><b>${b.n}</b><p>${MOB?BM[i]:b.d}</p></div>`).join('');
 
 /* work explorer */
 const fxp=$('#fxp'),stacks=$('#stacks'),rail=$('#rail'),gal=$('#gal'),mod=$('#mod'),mb=$('#mb');
 let curF=-1,railOrder=[],lock=false;
 const pileHTML=f=>{const it=f.it.slice(0,4),n=it.length;return it.map((x,i)=>{const o=i-(n-1)/2;return `<span class="pc${f.ar=='16:9'?' w':''}" style="--o:${o.toFixed(2)};--o2:${Math.abs(o).toFixed(2)};z-index:${i}">${i==n-1?`<video src="m/${x[0]}_loop.mp4" poster="m/${x[0]}.jpg" muted loop playsinline preload="none"></video>`:`<img src="m/${x[0]}.jpg" alt="">`}</span>`}).join('')};
-stacks.innerHTML=FM.map((f,i)=>`<button type="button" class="stk" data-f="${i}" data-r style="--d:${(i%3)*.08}s"><span class="hdr mono"><span>${String(i+1).padStart(2,'0')} · ${f.it.length} videos</span><b>${f.ar}</b></span><span class="pile">${pileHTML(f)}</span><span class="ft"><span><h3>${f.n}</h3><p>${f.d}</p></span><span class="go">↗</span></span></button>`).join('');
+stacks.innerHTML=FM.map((f,i)=>`<button type="button" class="stk" data-f="${i}" data-r style="--d:${(i%3)*.08}s"><span class="hdr mono"><span>${String(i+1).padStart(2,'0')} · ${f.it.length} videos</span><b>${f.ar}</b></span><video class="bgv" data-src="m/${f.it[0][0]}_loop.mp4" poster="m/${f.it[0][0]}.jpg" muted loop playsinline preload="none"></video><span class="pile">${pileHTML(f)}</span><span class="ft"><span><h3>${f.n}</h3><p>${f.d}</p></span><span class="go">↗</span></span></button>`).join('');
 stacks.addEventListener('pointerover',e=>{const s=e.target.closest('.stk');if(s){const v=s.querySelector('video');v&&v.play().catch(()=>{})}});
 stacks.addEventListener('pointerout',e=>{const s=e.target.closest('.stk');if(s&&!s.contains(e.relatedTarget)){const v=s.querySelector('video');v&&v.pause();s.style.setProperty('--sry','0deg');s.style.setProperty('--srx','0deg')}});
 stacks.addEventListener('pointermove',e=>{const s=e.target.closest('.stk');if(!s||reduce||e.pointerType!=='mouse')return;const r=s.getBoundingClientRect();s.style.setProperty('--sry',(((e.clientX-r.left)/r.width-.5)*8).toFixed(2)+'deg');s.style.setProperty('--srx',((.5-(e.clientY-r.top)/r.height)*6).toFixed(2)+'deg')});
 const riHTML=j=>{const g=FM[j];return `<span class="mp">${g.it.slice(0,3).map((x,k)=>`<i style="--o:${k-1};background-image:url(m/${x[0]}.jpg)"></i>`).join('')}</span><span><b>${g.n}</b><small>${g.it.length} videos · ${g.ar}</small></span>`};
 function drawGal(i,anim){const f=FM[i];
   gal.innerHTML=`<div class="gh"><div><span class="mono eyebrow">${f.ar} · ${f.it.length} videos</span><h3>${f.n}</h3></div><p>${f.d}</p></div><div class="grid${f.ar=='16:9'?' w':''}">${f.it.map((x,k)=>`<button type="button" class="gc${anim&&!reduce?' deal':''}" data-k="${k}" style="--d:${(k*.07).toFixed(2)}s;--r:${((k%2?1:-1)*4)}deg" aria-label="Play ${x[1]}"><img src="m/${x[0]}.jpg" alt=""><video data-src="m/${x[0]}_loop.mp4" muted loop playsinline preload="none"></video><span class="sd"></span><span class="n">${String(k+1).padStart(2,'0')}</span><span class="cp"><span><b>${x[1]}</b><small>${x[2]}</small></span><span class="pb">▶</span></span></button>`).join('')}</div>`;
-  if(!hoverable)gal.querySelectorAll('.gc').forEach(c=>tio.observe(c))}
+  if(!hoverable)gal.querySelectorAll('.gc').forEach(c=>tio.observe(c));
+  if(MOB){const g=gal.querySelector('.grid'),per=f.ar=='16:9'?2:4,n=Math.ceil(f.it.length/per);if(n>1){gal.insertAdjacentHTML('beforeend',`<div class="gdots"><span class="sw mono">Swipe for more →</span><span class="dd">${Array.from({length:n},(_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</span></div>`);
+   g.addEventListener('scroll',()=>{const k=Math.round(g.scrollLeft/g.clientWidth);gal.querySelectorAll('.gdots i').forEach((d,m)=>d.classList.toggle('on',m==k))},{passive:true})}}}
 function hoverPlay(c,on){const v=c.querySelector('video');if(!v)return;if(on){if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add('pl')).catch(()=>{})}else{v.pause();c.classList.remove('pl')}}
 const tio=new IntersectionObserver(es=>es.forEach(x=>hoverPlay(x.target,x.isIntersecting)),{threshold:.6});
 gal.addEventListener('pointerover',e=>{const c=e.target.closest('.gc');if(c&&hoverable)hoverPlay(c,true)});
@@ -623,7 +722,7 @@ gal.addEventListener('pointerout',e=>{const c=e.target.closest('.gc');if(c&&hove
 function toTop(){const y=fxp.getBoundingClientRect().top+scrollY-100;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
 function openF(i){if(lock)return;curF=i;railOrder=FM.map((_,j)=>j).filter(j=>j!=i);
   rail.innerHTML=`<button type="button" class="back" id="back">← All formats</button>`+railOrder.map((j,k)=>`<button type="button" class="ri in" data-slot="${k}" style="--d:${(k*.06).toFixed(2)}s">${riHTML(j)}</button>`).join('');
-  fxp.classList.add('on');drawGal(i,true);toTop()}
+  fxp.classList.add('on');drawGal(i,true);drawChips();toTop()}
 function switchF(slot){if(lock)return;lock=true;const j=railOrder[slot],prev=curF;railOrder[slot]=prev;curF=j;
   const el=rail.querySelector(`.ri[data-slot="${slot}"]`);el.classList.remove('in');el.classList.add('sw');setTimeout(()=>el.classList.remove('sw'),700);
   const kids=[...el.children],ez='cubic-bezier(.16,1,.3,1)';
@@ -633,6 +732,11 @@ function switchF(slot){if(lock)return;lock=true;const j=railOrder[slot],prev=cur
   gal.classList.add('out');setTimeout(()=>{drawGal(j,true);gal.classList.remove('out');lock=false},reduce?0:260);toTop()}
 function closeF(){fxp.classList.remove('on');gal.innerHTML='';curF=-1;$$('.stk').forEach((s,k)=>{s.classList.add('in');if(!reduce)s.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:600,delay:k*50,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})});toTop()}
 stacks.addEventListener('click',e=>{const s=e.target.closest('.stk');if(s)openF(+s.dataset.f)});
+const fch=$('#fchips');
+function drawChips(){fch.innerHTML=`<button type="button" class="fx" aria-label="Close formats">✕</button>`+FM.map((f,j)=>`<button type="button" class="ch${j==curF?' on':''}" role="tab" aria-selected="${j==curF}" data-j="${j}">${f.n}<small>${f.it.length}</small></button>`).join('');
+ const on=fch.querySelector('.on');on&&on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+function goF(j){if(j==curF||lock)return;lock=true;curF=j;railOrder=FM.map((_,k)=>k).filter(k=>k!=j);drawChips();gal.classList.add('out');setTimeout(()=>{drawGal(j,true);gal.classList.remove('out');lock=false},reduce?0:220)}
+fch.addEventListener('click',e=>{if(e.target.closest('.fx'))return closeF();const c=e.target.closest('.ch');if(c)goF(+c.dataset.j)});
 rail.addEventListener('click',e=>{if(e.target.closest('#back'))return closeF();const r=e.target.closest('.ri');if(r)switchF(+r.dataset.slot)});
 /* player with prev/next */
 let pl={list:[],i:0,w:false};
@@ -670,7 +774,8 @@ if(reduce||innerWidth<1000)setStep(4);
 const PC=[{tag:'Start here',b:'No upfront payment',h:'Pilot week',p:'$950',s:'',per:'Up to 5 minutes of your series in 5 working days. Pay within 3 days of delivery.',l:['Story idea, script, storyboard','Characters, locations, edit','Watermarked preview until paid','One pilot per brand'],c:'Book a pilot week',href:'#contact'},
 {tag:'Best value',b:'Most chosen',feat:1,h:'Monthly series',p:'$155',s:'/ min',per:'From $3,800 a month for 20 minutes. Price per minute drops as volume grows.',l:['Weekly episodes, recurring cast','Lead producer + second check','Unused minutes roll over 1 month','3-month term, 30 days notice'],c:'Build your month',href:'#calc'},
 {tag:'One-off',b:'50% upfront',h:'Single videos',p:'$190',s:'from',per:'Spot up to 30 seconds. A full episode up to 1 minute is $290, +$250 per extra minute.',l:['UGC, ad, 3D or animation','Script from scratch included','Per-video add-ons: extra format, 2nd hook','24h rush +50%'],c:'Price a video',href:'#calc'}];
-$('#prc').innerHTML=PC.map((c,i)=>`<div class="slot" data-r style="--d:${i*.08}s"><div class="card${c.feat?' feat':''}"><div class="cin"><div class="tag mono"><span>${c.tag}</span><b>${c.b}</b></div><h3>${c.h}</h3><div class="pr">${c.s=='from'?'<small>from </small>':''}${c.p}${c.s&&c.s!='from'?`<small>${c.s}</small>`:''}</div><p class="per">${c.per}</p><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul><span class="gap"></span><a class="btn${c.feat?' p':''}" href="${c.href}">${c.c} <i>→</i></a></div></div></div>`).join('');
+const PCM=['5 minutes of your series in 5 days. Pay after delivery.','From $3,800 a month. Rate drops with volume.','Spot $190 · 1-min video $290.'];
+$('#prc').innerHTML=PC.map((c,i)=>`<div class="slot" data-r style="--d:${i*.08}s"><div class="card${c.feat?' feat':''}"><div class="cin"><div class="tag mono"><span>${c.tag}</span><b>${c.b}</b></div><h3>${c.h}</h3><div class="pr">${c.s=='from'?'<small>from </small>':''}${c.p}${c.s&&c.s!='from'?`<small>${c.s}</small>`:''}</div><p class="per">${MOB?PCM[i]:c.per}</p><ul>${(MOB?c.l.slice(0,3):c.l).map(x=>`<li>${x}</li>`).join('')}</ul><span class="gap"></span><a class="btn${c.feat?' p':''}" href="${c.href}">${c.c} <i>→</i></a></div></div></div>`).join('');
 
 
 /* calculator: monthly series or single videos */
@@ -746,6 +851,19 @@ const prog=$('#prog'),navA=$$('.pill ul a');
 addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${(scrollY/h).toFixed(4)})`},{passive:true});
 const nio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['work','who','how','pricing','faq'].forEach(id=>nio.observe(document.getElementById(id)));
+/* ===== mobile layer ===== */
+if(MOB){
+ // format cards: background video plays in view
+ const bio=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
+ $$('.stk .bgv').forEach(v=>bio.observe(v));
+ // collapsible cards in Why block
+ $$('.wy,.sband>div,.nc').forEach(c=>{c.classList.add('tg');c.insertAdjacentHTML('beforeend','<i class="plus" aria-hidden="true">+</i>');c.setAttribute('role','button');c.tabIndex=0;
+  c.addEventListener('click',e=>{if(e.target.closest('a'))return;c.classList.toggle('open')})});
+ // process timeline progress
+ const stg=$('#stages');const pr=()=>{const r=stg.getBoundingClientRect(),mid=innerHeight*.6;stg.style.setProperty('--p',Math.max(0,Math.min(1,(mid-r.top)/r.height)).toFixed(3));
+  $$('#stages .sg').forEach(g=>{const q=g.getBoundingClientRect();g.classList.toggle('lit',q.top<mid)});};
+ addEventListener('scroll',pr,{passive:true});pr();
+}
 /* mobile menu */
 const nav=document.querySelector('nav'),burg=$('#burg');burg.addEventListener('click',()=>{const o=nav.classList.toggle('op');burg.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('.pill ul a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('op');burg.setAttribute('aria-expanded','false')}));
