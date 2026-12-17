@@ -15,7 +15,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070708'/%3E%3Ctext x='13' y='48' font-family='Impact,Arial Narrow,sans-serif' font-size='44' fill='%23efeeea'%3EP%3C/text%3E%3Ccircle cx='48' cy='45' r='5' fill='%23ff4d2e'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Website of an AI video production studio that makes vertical mini-drama series with a brand's product written into the plot, plus AI UGC ads, game worlds, motion end cards and cinematic spots. Near-black cinematic page with a tilted wall of playing videos, stacks of work that fan out and sort by format, an animated Monday-to-Friday production pipeline and a pricing calculator. Similar to a creative agency or studio homepage.">
 <link rel="preload" href="f/Anton-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/InstrumentSerif-400i.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/SpaceGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var d=document.documentElement,done=function(){d.classList.add('fr')};setTimeout(done,2500);if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('400 1em Anton'),document.fonts.load('italic 400 1em "Instrument Serif"'),document.fonts.load('400 1em "Space Grotesk"')]).then(done,done)}else done()})()</script>
+<script>(function(){var d=document.documentElement,pl=false;try{pl=!sessionStorage.getItem('plSeen')}catch(e){}
+if(pl){d.classList.add('pl','lock')}
+var fontsOk=new Promise(function(res){setTimeout(res,2500);if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('400 1em Anton'),document.fonts.load('italic 400 1em "Instrument Serif"'),document.fonts.load('400 1em "Space Grotesk"')]).then(res,res)}else res()});
+window.__fontsOk=fontsOk;if(!pl)fontsOk.then(function(){d.classList.add('fr')})})()</script>
 <style>@font-face { font-family: 'Anton'; font-style: normal; font-weight: 400; font-display: swap; src: url(f/Anton-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(f/InstrumentSerif-400i.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(f/JetBrainsMono-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -63,8 +66,51 @@ section{padding-block:clamp(64px,8vw,120px)}
 @media(hover:none){.cursor,.glow{display:none}}
 
 </style>
+<style>
+#pl{display:none}
+html.pl #pl{display:block;position:fixed;inset:0;z-index:500;pointer-events:auto;--r:0px;
+ -webkit-mask:radial-gradient(circle at var(--mx,50%) var(--my,62%),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--mx,50%) var(--my,62%),transparent var(--r),#000 calc(var(--r) + 1px))}
+@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+html.lock,html.lock body{overflow:hidden;touch-action:none;overscroll-behavior:none}
+#pl .bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 62%,rgba(255,77,46,.08),transparent 70%),#070708}
+#pl .flr{position:absolute;left:50%;top:62%;width:120px;height:1px;margin-left:-60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+#pl .sh{position:absolute;left:50%;top:62%;width:44px;height:10px;margin:-5px 0 0 -22px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,46,.55),transparent);filter:blur(2px)}
+#pl .dr{position:absolute;left:50%;top:62%;width:26px;height:26px;margin:-26px 0 0 -13px;border-radius:50%;transform-origin:50% 100%;
+ background:radial-gradient(circle at 35% 30%,#ffd9b8 0 12%,#ff8a4d 30%,#ff4d2e 62%,#c92a12 100%);box-shadow:0 0 22px rgba(255,77,46,.8),0 0 60px rgba(255,77,46,.35)}
+#pl .wave{position:absolute;left:50%;top:62%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;transform:scale(0);
+ background:radial-gradient(circle,#ff6a35 0 55%,#ff4d2e 70%,#e8391c 100%);box-shadow:0 0 80px rgba(255,77,46,.6)}
+#pl i.sp{position:absolute;left:50%;top:62%;width:7px;height:7px;margin:-7px 0 0 -3.5px;border-radius:50%;background:#ff7a45;box-shadow:0 0 10px #ff4d2e;opacity:0}
+#pl .wm{position:absolute;left:0;right:0;top:calc(62% + 34px);text-align:center;font:400 13px var(--mono);letter-spacing:.32em;color:#5d5b57;text-transform:uppercase}
+</style>
 </head>
 <body>
+<div id="pl" aria-hidden="true"><div class="bg"></div><div class="flr"></div><div class="sh"></div><div class="wave"></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><div class="dr"></div><div class="wm">Plotline</div></div>
+<script>(function(){var d=document.documentElement;if(!d.classList.contains('pl'))return;
+var P=document.getElementById('pl'),dr=P.querySelector('.dr'),sh=P.querySelector('.sh'),wv=P.querySelector('.wave'),wm=P.querySelector('.wm'),sps=P.querySelectorAll('.sp'),n=0,ready=false,T0=performance.now();
+var loaded=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)});
+Promise.all([window.__fontsOk,new Promise(function(r){if(document.readyState!=='loading')r();else addEventListener('DOMContentLoaded',r)})]).then(function(){
+  Promise.race([loaded,new Promise(function(r){setTimeout(r,900)})]).then(function(){ready=true})});
+var H=Math.min(200,innerHeight*.26);
+function bounce(){var h=n?H*.82:H;
+ var a=dr.animate([{transform:'translateY(-'+h+'px) scale(.92,1.08)',offset:0,easing:'cubic-bezier(.55,0,.9,.45)'},{transform:'translateY(0) scale(1.35,.62)',offset:.48,easing:'cubic-bezier(.2,.8,.4,1)'},{transform:'translateY(-6px) scale(.9,1.12)',offset:.6,easing:'cubic-bezier(.1,.6,.3,1)'},{transform:'translateY(-'+h+'px) scale(1,1)',offset:1}],{duration:720,fill:'forwards'});
+ sh.animate([{transform:'scale(.35)',opacity:.3},{transform:'scale(1.3)',opacity:1,offset:.48},{transform:'scale(.35)',opacity:.3}],{duration:720,fill:'forwards'});
+ setTimeout(function(){n++;var t=performance.now()-T0;if((ready&&n>=1)||n>=3){a.cancel();splash()}},345);
+ a.onfinish=function(){if(!done)bounce()}}
+var done=false;
+function splash(){done=true;
+ dr.animate([{transform:'translateY(0) scale(1.35,.62)'},{transform:'translateY(0) scale(2.6,.18)',opacity:1},{transform:'translateY(0) scale(3,.1)',opacity:0}],{duration:260,fill:'forwards',easing:'ease-out'});
+ sps.forEach(function(s,i){var ang=Math.PI*(1.08+i*.168),dist=60+Math.random()*50;s.animate([{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:1,transform:'translate('+Math.cos(ang)*dist+'px,'+(Math.sin(ang)*dist*.9)+'px) scale(.8)',offset:.55},{opacity:0,transform:'translate('+Math.cos(ang)*dist*1.3+'px,'+(Math.sin(ang)*dist*.6+24)+'px) scale(.3)'}],{duration:620,fill:'forwards',easing:'cubic-bezier(.2,.7,.4,1)'})});
+ wm.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});
+ var R=Math.hypot(innerWidth,innerHeight)*1.15/10;
+ wv.animate([{transform:'scale(0)'},{transform:'scale('+R+')'}],{duration:720,fill:'forwards',easing:'cubic-bezier(.6,0,.35,1)',delay:60});
+ setTimeout(function(){d.classList.add('fr');window.dispatchEvent(new Event('scroll'))},520);
+ var full=Math.hypot(innerWidth,innerHeight)*1.1;
+ var m=P.animate([{'--r':'0px'},{'--r':full+'px'}],{duration:760,delay:380,fill:'forwards',easing:'cubic-bezier(.55,0,.25,1)'});
+ m.onfinish=function(){d.classList.remove('pl','lock');P.remove();try{sessionStorage.setItem('plSeen','1')}catch(e){}}}
+bounce();
+setTimeout(function(){if(!done)splash()},4000);
+})()</script>
+
 <canvas id="fx" aria-hidden="true"></canvas><div class="glow" id="glow" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div><div class="cursor" id="cur" aria-hidden="true"></div>
 
 <style>
