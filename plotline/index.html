@@ -318,7 +318,7 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
 .sband>div{padding:clamp(18px,2.4vw,30px);border-left:1px solid var(--line);text-align:center}
 .sband>div:first-child{border-left:0}
 .sband b{display:block;font:400 clamp(54px,6vw,96px)/1 var(--display)}.sband b em{font:italic 400 .5em var(--serif);color:var(--acc)}
-.sband p{color:var(--mute);font-size:14.5px;max-width:22em;margin:8px auto 0}.sband a{color:var(--mute)}
+.sband p{color:var(--mute);font-size:14.5px;max-width:22em;margin:8px auto 0}.sband p small{display:block;font:10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#5f5d59;margin-top:6px}.sband a{color:var(--mute)}
 .niche{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .nc{border:1px solid var(--line);border-radius:22px;padding:22px;background:rgba(12,12,14,.85);display:grid;grid-template-rows:auto auto 1fr;gap:10px;transition:border-color .3s,transform .5s var(--ease)}
 .nc:hover{border-color:rgba(255,77,46,.55);transform:translateY(-4px)}
@@ -331,16 +331,16 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
 @media(max-width:600px){.why,.niche{grid-template-columns:1fr}}
 </style>
 <section id="who"><div class="wrap">
-  <div class="sh"><div><div class="mono eyebrow" data-r>Why a series</div><h2 data-r>Ads get skipped. <span class="it acc">Stories</span> get finished.</h2></div><p data-r>A series earns attention the way a show does, then spends it on your product once, at the moment it matters.</p></div>
+  <div class="sh"><div><div class="mono eyebrow" data-r>Why a series</div><h2 data-r>Ads get skipped. <span class="it acc">Stories</span> get finished.</h2></div><p data-r>People finish stories. Your product sits at the turn.</p></div>
   <div class="why">
-    <div class="wy" data-r><div class="viz v1"><i></i><span>0–3s</span></div><span class="k mono">01 · Stop the scroll</span><b>Hook in three seconds</b><p>Every episode opens at the peak of a conflict, so the thumb stops before it knows it is watching a brand.</p></div>
-    <div class="wy" data-r style="--d:.08s"><div class="viz v2"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path class="b" d="M0 10 L300 10"/><path d="M0 10 C60 12 90 30 120 34 S200 40 230 38 S280 36 300 37"/></svg></div><span class="k mono">02 · Hold to the end</span><b>A reason to keep watching</b><p>A false truth, a cliffhanger and a twist keep people in the episode until the product moment.</p></div>
-    <div class="wy" data-r style="--d:.16s"><div class="viz v3"><span class="ph"></span><em>the twist</em></div><span class="k mono">03 · Sell inside the story</span><b>The product turns the plot</b><p>A character recommends it from their own life, then a clear call to action closes the episode.</p></div>
+    <div class="wy" data-r><div class="viz v1"><i></i><span>0–3s</span></div><span class="k mono">01 · Stop the scroll</span><b>Hook in three seconds</b><p>Every episode opens mid-conflict.</p></div>
+    <div class="wy" data-r style="--d:.08s"><div class="viz v2"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path class="b" d="M0 10 L300 10"/><path d="M0 10 C60 12 90 30 120 34 S200 40 230 38 S280 36 300 37"/></svg></div><span class="k mono">02 · Hold to the end</span><b>A reason to keep watching</b><p>A twist keeps them watching until the product.</p></div>
+    <div class="wy" data-r style="--d:.16s"><div class="viz v3"><span class="ph"></span><em>the twist</em></div><span class="k mono">03 · Sell inside the story</span><b>The product turns the plot</b><p>A character recommends it. Then a clear CTA.</p></div>
   </div>
   <div class="sband" data-r>
-    <div><b>~$<span data-to="11">11</span><em>B</em></b><p>micro-drama market at the end of 2025, per Omdia (<a href="https://www.vml.com/insight/micro-dramas-go-mainstream">via VML</a>)</p></div>
-    <div><b><span data-to="45">45</span><em>%</em></b><p>of viewers say a brand in a micro drama makes them more likely to buy (<a href="https://www.thedrum.com/news/vertical-is-on-the-up-why-hollywood-s-latest-obsession-has-brands-paying-attention">The Drum</a>)</p></div>
-    <div><b>1–2<em>min</em></b><p>per episode: long enough for a story, short enough to finish in the feed</p></div>
+    <div><b>~$<span data-to="11">11</span><em>B</em></b><p>micro-drama market, 2025<small>Omdia via VML</small></p></div>
+    <div><b><span data-to="45">45</span><em>%</em></b><p>more likely to buy from a brand in a micro drama<small>The Drum</small></p></div>
+    <div><b>1–2<em>min</em></b><p>per episode, finished in the feed<small>Our format</small></p></div>
   </div>
   <div class="niche" id="niche"></div>
 </div></section>
@@ -632,21 +632,11 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
  .gdots{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mute)}
  .gdots .dd{display:flex;gap:6px}.gdots i{width:7px;height:7px;border-radius:50%;background:#33333a;transition:width .3s,background .3s}.gdots i.on{width:20px;border-radius:4px;background:var(--acc)}
  .nda{text-align:center}
- /* why: tap to expand */
- .why{gap:10px}.wy{padding:18px 54px 18px 18px;gap:6px;cursor:pointer}
- .wy .viz,.wy p,.sband p,.nc q{display:none}
- .wy.open .viz,.wy.open p,.sband>div.open p,.nc.open q{display:block;animation:fdin .4s var(--ease)}
- .wy b{font-size:26px}
- .tg{position:relative}
- .plus{display:grid;position:absolute;right:14px;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.2);place-items:center;font-style:normal;font-size:18px;color:var(--fg);transition:transform .4s var(--ease),background .3s}
- .open>.plus{transform:rotate(45deg);background:var(--acc);color:var(--ink);border-color:var(--acc)}
- .wy.open>.plus,.nc.open>.plus{top:24px;margin-top:0}
- .sband{grid-template-columns:repeat(3,minmax(0,1fr))}.sband>div{border-top:0!important;border-left:1px solid var(--line)!important;padding:16px 6px 46px;cursor:pointer}.sband>div:first-child{border-left:0!important}
- .sband b{font-size:38px}.sband .plus{top:auto;bottom:10px;right:50%;margin:0 -16px 0 0;width:28px;height:28px}
- .sband>div.open{grid-column:1/-1;order:-1;border-left:0!important}
- .niche{grid-template-columns:1fr;gap:8px}.nc{grid-template-columns:44px 1fr;grid-template-rows:auto;align-items:center;padding:12px 54px 12px 12px;gap:12px;cursor:pointer}
- .nc b{font-size:20px}.nc.open q{grid-column:1/-1}
- @keyframes fdin{from{opacity:0;transform:translateY(-6px)}}
+ /* why: always open, compact */
+ .why{gap:10px}.wy{padding:16px 18px;gap:4px;text-align:center}.wy .viz{display:none}.wy b{font-size:26px}.wy p{font-size:15px}
+ .sband{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}.sband>div{border-top:0!important;border-left:1px solid var(--line)!important;padding:16px 6px}.sband>div:first-child{border-left:0!important}
+ .sband b{font-size:36px}.sband p{font-size:12px;line-height:1.35;margin-top:6px}.sband p small{font-size:9px}
+ .niche{grid-template-columns:1fr 1fr;gap:8px}.nc{grid-template-columns:1fr;justify-items:center;text-align:center;padding:14px 10px;gap:8px}.nc q{display:none}.nc b{font-size:17px}.nc .ic{width:38px;height:38px}
  /* process: vertical timeline */
  .pipe{border:0;background:none;padding:0}.rule{display:none}
  .stages{display:grid;grid-template-columns:1fr;gap:0;position:relative;padding-left:34px}
@@ -929,8 +919,6 @@ if(MOB){
  const bio=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
  $$('.stk .bgv').forEach(v=>bio.observe(v));
  // collapsible cards in Why block
- $$('.wy,.sband>div,.nc').forEach(c=>{c.classList.add('tg');c.insertAdjacentHTML('beforeend','<i class="plus" aria-hidden="true">+</i>');c.setAttribute('role','button');c.tabIndex=0;
-  c.addEventListener('click',e=>{if(e.target.closest('a'))return;c.classList.toggle('open')})});
  // process timeline progress
  const stg=$('#stages');const pr=()=>{const r=stg.getBoundingClientRect(),mid=innerHeight*.6;stg.style.setProperty('--p',Math.max(0,Math.min(1,(mid-r.top)/r.height)).toFixed(3));
   $$('#stages .sg').forEach(g=>{const q=g.getBoundingClientRect();g.classList.toggle('lit',q.top<mid)});};
