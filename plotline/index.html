@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Plotline Studio</title>
+<title>Plotline Studio · AI mini-drama series for brands</title>
+<meta name="description" content="AI mini-drama series with your product written into the plot, plus UGC ads, game worlds and motion. Vertical episodes in five days. Pilot week from $950.">
+<link rel="canonical" href="https://miros987511-cmyk.github.io/plotline/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plotline Studio"><meta property="og:url" content="https://miros987511-cmyk.github.io/plotline/">
+<meta property="og:title" content="Plotline Studio · Series they binge. Products they buy.">
+<meta property="og:description" content="AI mini-drama series with your product written into the plot, plus UGC ads, game worlds and motion. Vertical episodes in five days. Pilot week from $950.">
+<meta property="og:image" content="https://miros987511-cmyk.github.io/plotline/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://miros987511-cmyk.github.io/plotline/og.jpg">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070708'/%3E%3Ctext x='13' y='48' font-family='Impact,Arial Narrow,sans-serif' font-size='44' fill='%23efeeea'%3EP%3C/text%3E%3Ccircle cx='48' cy='45' r='5' fill='%23ff4d2e'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Website of an AI video production studio that makes vertical mini-drama series with a brand's product written into the plot, plus AI UGC ads, game worlds, motion end cards and cinematic spots. Near-black cinematic page with a tilted wall of playing videos, stacks of work that fan out and sort by format, an animated Monday-to-Friday production pipeline and a pricing calculator. Similar to a creative agency or studio homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -60,12 +69,20 @@ nav{position:fixed;left:0;right:0;top:14px;z-index:50;pointer-events:none}
 .prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 12px var(--acc);z-index:60}
 .pill ul a.on{color:var(--ink);background:var(--fg)}
 .pill .btn{min-height:40px;padding:9px 16px;font-size:14.5px;white-space:nowrap}
-@media(max-width:900px){.pill ul{display:none}}
+.burg{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--fg);cursor:pointer;place-items:center;margin-left:auto}
+.burg i,.burg i::before,.burg i::after{display:block;width:16px;height:1.6px;background:currentColor;border-radius:2px;position:relative;transition:transform .35s var(--ease),background .2s}
+.burg i::before,.burg i::after{content:"";position:absolute;left:0}.burg i::before{top:-5px}.burg i::after{top:5px}
+nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translateY(5px) rotate(45deg)}nav.op .burg i::after{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:900px){.pill ul{display:none}.burg{display:grid}
+ nav.op .pill{border-radius:26px;flex-wrap:wrap}
+ nav.op .pill ul{display:flex;flex-direction:column;order:5;width:100%;padding:6px 0 8px;gap:2px;animation:mdrop .35s var(--ease)}
+ nav.op .pill ul a{font-size:17px;padding:13px 12px;border-radius:14px}}
+@keyframes mdrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 <div class="prog" id="prog"></div><nav aria-label="Main"><div class="pill">
   <a class="logo" href="#top">PLOTLINE<span>.</span></a>
   <ul><li><a href="#work">Work</a></li><li><a href="#who">Why series</a></li><li><a href="#how">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul>
-  <a class="btn p" href="#contact">Start a pilot</a>
+  <button class="burg" type="button" aria-label="Menu" aria-expanded="false" id="burg"><i></i></button><a class="btn p" href="#contact">Start a pilot</a>
 </div></nav>
 
 <main>
@@ -103,7 +120,7 @@ nav{position:fixed;left:0;right:0;top:14px;z-index:50;pointer-events:none}
 .hbar .wrap>div{padding:18px 0;display:flex;gap:12px;align-items:baseline;justify-content:center;border-left:1px solid rgba(255,255,255,.08)}
 .hbar .wrap>div:first-child{border-left:0}
 .hbar b{font:400 clamp(28px,2.8vw,44px)/1 var(--display)}.hbar b em{font:italic 400 .55em var(--serif);color:var(--acc);margin-left:.1em}
-.hbar span{color:var(--mute);font-size:14px;max-width:11em}
+.hbar span{color:var(--mute);font-size:14px;max-width:11em}.sband a{display:inline-block;padding:10px 2px;margin:-10px 0}.hbar b span{font-size:inherit;color:inherit;max-width:none}
 @media(max-width:900px){.hbar .wrap{grid-template-columns:1fr 1fr}.hbar .wrap>div:nth-child(3){border-left:0}.hbar .wrap>div{justify-content:flex-start}}
 </style>
 <header class="hero" id="top">
@@ -158,7 +175,7 @@ nav{position:fixed;left:0;right:0;top:14px;z-index:50;pointer-events:none}
   <div class="sh"><div><div class="mono eyebrow" data-r>How a series sells</div><h2 data-r>Plot placement, <span class="it acc">not</span> product placement</h2></div>
   <p data-r>Your product is not pasted on top of a story. It is the reason the story turns. This is how a two-minute episode is built.</p></div>
   <div class="anat2" data-r>
-  <div class="aph"><video id="epv" src="m/s_nightshift.mp4" poster="m/s_nightshift.jpg" muted loop playsinline preload="metadata"></video><span class="lv mono"><i></i>Episode 4 · Night Shift</span><button type="button" class="snd" id="snd" aria-pressed="false">🔇 Tap for sound</button></div>
+  <div class="aph"><video id="epv" data-src="m/s_nightshift_lite.mp4" poster="m/s_nightshift.jpg" muted loop playsinline preload="none"></video><span class="lv mono"><i></i>Episode 4 · Night Shift</span><button type="button" class="snd" id="snd" aria-pressed="false">🔇 Tap for sound</button></div>
   <div class="anat">
     <div class="top"><span class="mono">Anatomy of a 120-second episode</span><b id="clk">0:00</b></div>
     <div class="tl" id="tl"><span class="hd" id="hd"></span></div>
@@ -640,7 +657,7 @@ const ST=[
  {d:'Mon',t:'Brief',w:'Producer',p:'Product, buyer, approved claims, volume.',m:`<span class="bub">What do you sell?</span><span class="bub me">Capsules, US women 30+</span><div style="clear:both"></div><div class="ln a"></div><div class="ln"></div><div class="ln" style="width:70%"></div>`},
  {d:'Tue',t:'Story & storyboard',w:'You approve',p:'Three loglines, the script and a short storyboard.',m:`<div class="sb">${['s_oncredit','s_nightshift','s_apt4b','s_mistress','s_boarding','u_pipes'].map((v,i)=>`<div data-n="${i+1}" style="${poster(v)}"></div>`).join('')}</div>`},
  {d:'Wed',t:'Cast & locations',w:'Lead artist',p:'Characters, locations, staging maps, key frames.',m:`<div class="cast"><div style="${poster('s_boarding')}"><span>Meg</span></div><div style="${poster('s_mistress')}"><span>Dana</span></div><div style="${poster('s_summons')}"><span>Loc 01</span></div></div>`},
- {d:'Thu',t:'Generation',w:'Lead artist',p:'Episodes generated scene by scene, 9:16.',m:`<div class="ren" style="${poster('s_oncredit')}"></div><div class="pbar"><i></i></div>`},
+ {d:'Thu',t:'Generation',w:'Lead artist',p:'Episodes generated scene by scene, 9:16.',m:`<div class="ren" style="${poster('s_vacation')}"></div><div class="pbar"><i></i></div>`},
  {d:'Fri',t:'Edit, check, deliver',w:'Second check',p:'Cut, sound, captions, offer, end card. Up to two revisions.',m:`<div class="trk"><div class="v"><span style="flex:3"></span><span style="flex:2"></span><span style="flex:4"></span></div><div class="a"><span style="flex:9"></span></div><div class="t"><span style="flex:2;margin-left:60%"></span></div><div class="v"><span style="flex:5"></span><span style="flex:4"></span></div></div><span class="ok">✓ Delivered</span>`}];
 $('#rule').insertAdjacentHTML('beforeend',ST.map((s,i)=>`<div class="day" id="dy${i}"><i>${i+1}</i><span class="mono">${s.d}</span></div>`).join(''));
 $('#stages').innerHTML=ST.map((s,i)=>`<div class="sg" id="sg${i}"><div class="mk">${s.m}</div><span class="who mono">${s.d} · ${s.w}</span><b>${s.t}</b><p>${s.p}</p></div>`).join('');
@@ -729,8 +746,13 @@ const prog=$('#prog'),navA=$$('.pill ul a');
 addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${(scrollY/h).toFixed(4)})`},{passive:true});
 const nio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['work','who','how','pricing','faq'].forEach(id=>nio.observe(document.getElementById(id)));
+/* mobile menu */
+const nav=document.querySelector('nav'),burg=$('#burg');burg.addEventListener('click',()=>{const o=nav.classList.toggle('op');burg.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('.pill ul a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('op');burg.setAttribute('aria-expanded','false')}));
+/* touch copy */
+if(!matchMedia('(hover:hover)').matches){const p=document.querySelector('#work .sh p');if(p)p.textContent='Tap a stack to lay out every video, then switch formats from the side. Each video plays with sound.'}
 /* episode phone */
-const epv=$('#epv');new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)epv.play().catch(()=>{});else epv.pause()}),{threshold:.3}).observe(epv);
+const epv=$('#epv');new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){if(!epv.src)epv.src=epv.dataset.src;epv.play().catch(()=>{})}else epv.pause()}),{threshold:.3}).observe(epv);
 $('#snd').addEventListener('click',e=>{epv.muted=!epv.muted;const b=e.currentTarget;b.setAttribute('aria-pressed',!epv.muted);b.textContent=epv.muted?'🔇 Tap for sound':'🔊 Sound on';if(!epv.muted)epv.play().catch(()=>{})});
 /* giant footer shimmer */
 const giant=$('.giant');addEventListener('pointermove',e=>{if(e.pointerType==='mouse')giant.style.setProperty('--gx',(e.clientX/innerWidth*100-10).toFixed(1)+'%')},{passive:true});
