@@ -126,10 +126,10 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
 <header class="hero" id="top">
   <div class="wall" id="wall" aria-hidden="true"></div><div class="hfade" aria-hidden="true"></div>
   <div class="hin wrap">
-    <div class="mono eyebrow">AI series studio · for <span id="rot">wellness</span> brands</div>
+    <div class="mono eyebrow">Story-led video ads · for <span id="rot">wellness</span> brands</div>
     <h1 id="h1"><span class="w"><span style="--d:.1s">Series</span></span> <span class="w"><span style="--d:.18s">they</span></span> <span class="w"><span class="it acc" style="--d:.26s">binge.</span></span><br><span class="w"><span style="--d:.34s">Products</span></span> <span class="w"><span style="--d:.42s">they</span></span> <span class="w"><span class="it acc" style="--d:.5s">buy.</span></span></h1>
-    <p class="lead lm" data-r style="--d:.6s">AI mini-drama series with your product written into the plot.</p>
-    <p class="lead ld" data-r style="--d:.6s">Vertical AI mini-drama series with your product written into the plot. Viewers stay for the story; the ad arrives only in the last scene. Plus UGC ads, game worlds and motion, every week.</p>
+    <p class="lead lm" data-r style="--d:.6s">Video ads built from research and tested to sell.</p>
+    <p class="lead ld" data-r style="--d:.6s">We study your niche, write a series around your product and test the hooks, so buyers watch to the end and click. Mini-dramas, UGC, 3D product films and animation.</p>
     <div class="ctas" data-r style="--d:.7s"><a class="btn p" href="#contact">Start a pilot week · $950 <i>→</i></a><a class="btn" href="#work">▶ See the work</a></div>
   </div>
   <div class="hbar"><button type="button" class="now" id="now"><span class="th"><video id="nowv" muted loop playsinline autoplay></video></span><span><span class="k mono"><i></i>Now streaming</span><b id="nowt">60 Days · trailer</b><span class="bar"><i id="nowb"></i></span></span></button><div class="wrap">
@@ -148,6 +148,34 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
 .mq2{background:var(--acc);border:0}.mq2 div{animation-direction:reverse;animation-duration:38s;color:var(--ink);font-size:clamp(20px,2.2vw,30px)}.mq2 em{color:var(--ink)}.mq:hover div{animation-play-state:paused}
 </style>
 <div class="mq" aria-hidden="true"><div id="mq"></div></div><div class="mq mq2" aria-hidden="true"><div id="mq2"></div></div>
+
+<!-- SYSTEM: what the client buys -->
+<style>
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.sy{position:relative;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2vw,28px);background:rgba(12,12,14,.88);display:flex;flex-direction:column;gap:10px;transition:border-color .4s,transform .6s var(--ease),box-shadow .6s}
+.sy:hover{border-color:rgba(255,77,46,.6);transform:translateY(-6px);box-shadow:0 40px 90px -45px rgba(255,77,46,.7)}
+.sy .n{font:400 64px/.9 var(--display);color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.sy .k{color:var(--acc)}
+.sy b{font:400 clamp(24px,2.1vw,32px)/1.05 var(--display);text-transform:uppercase}
+.sy p{color:var(--mute);font-size:15px}
+.sy .get{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:#cfcdc8}.sy .get span{color:var(--mute);font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+.sy:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700;z-index:2}
+.loop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--mute)}
+.loop .chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:13px var(--mono);color:var(--fg);background:rgba(255,255,255,.03)}
+.loop .chip.hot{border-color:rgba(255,77,46,.6);color:var(--acc)}
+@media(max-width:1000px){.sys{grid-template-columns:1fr 1fr}.sy:nth-child(2)::after{display:none}}
+@media(max-width:760px){.sys{grid-template-columns:1fr;gap:10px}.sy{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:16px;text-align:left}.sy .n{grid-row:span 3;font-size:48px}.sy .get{grid-column:2;padding-top:8px}.sy p{display:none}.sy:not(:last-child)::after{display:none}.loop .chip{font-size:12px;padding:7px 11px}}
+</style>
+<section id="sys"><div class="wrap">
+  <div class="sh"><div><div class="mono eyebrow" data-r>What you are buying</div><h2 data-r>Not a video. <span class="it acc">A system</span> built to sell.</h2></div><p data-r>Every episode starts with research and ends with your ad numbers. The video is the middle part.</p></div>
+  <div class="sys">
+    <div class="sy" data-r><span class="n">01</span><span class="k mono">Research</span><b>Niche &amp; competitors</b><p>We study the ads already running in your niche: which hooks hold, which offers convert, and the story nobody is telling yet.</p><div class="get"><span>You get</span>Competitor ad map and three series ideas</div></div>
+    <div class="sy" data-r style="--d:.08s"><span class="n">02</span><span class="k mono">Production</span><b>Story &amp; video</b><p>Mini-dramas, UGC, 3D product films or animation, written around your buyer's problem and your approved claims.</p><div class="get"><span>You get</span>Scripts, cast, finished episodes in 9:16</div></div>
+    <div class="sy" data-r style="--d:.16s"><span class="n">03</span><span class="k mono">Testing</span><b>Hook variants</b><p>Episodes ship with alternate openings, so you learn which first three seconds stop your buyer.</p><div class="get"><span>You get</span>Ready-to-test hook versions</div></div>
+    <div class="sy" data-r style="--d:.24s"><span class="n">04</span><span class="k mono">Analytics</span><b>Read &amp; improve</b><p>After launch we read your ad results and write the next episodes from what actually worked.</p><div class="get"><span>You get</span>A weekly read-out and the next round</div></div>
+  </div>
+  <div class="loop" data-r><span class="mono">We track what your ads account measures:</span><span class="chip hot">3-sec hook rate</span><span class="chip">Hold to the end</span><span class="chip">CTR</span><span class="chip">Cost per lead</span><span class="chip hot">Cost per sale</span><span class="chip">ROAS</span></div>
+</div></section>
 
 <!-- ANATOMY -->
 <style>
@@ -430,7 +458,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 @media(max-width:560px){.togs{grid-template-columns:1fr}}
 </style>
 <section id="pricing"><div class="wrap">
-  <div class="sh"><div><div class="mono eyebrow" data-r>Pricing · USD · AI credits included</div><h2 data-r>Try a week. <span class="it acc">Then</span> decide.</h2></div><p data-r>Three ways to work with us. Every price includes scripts, generation, edit, two revision rounds and all AI credits.</p></div>
+  <div class="sh"><div><div class="mono eyebrow" data-r>Pricing · USD · AI credits included</div><h2 data-r>Try a week. <span class="it acc">Then</span> decide.</h2></div><p data-r>Three ways to work with us. Every price includes research, scripts, production, two revision rounds and all AI credits.</p></div>
   <div class="prc" id="prc"></div>
   <div class="calc" id="calc" data-r>
     <div class="cl">
@@ -528,17 +556,17 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
 <section class="fin" id="contact"><div class="wrap">
   <div class="mono eyebrow" data-r>Contact</div>
   <h2 class="fint" data-r>Your first episode <br>in <span class="it acc">five days</span></h2>
-  <p data-r style="color:var(--mute);max-width:34em;margin:18px auto 0;font-size:17px">Tell us about the product and the buyer. We reply with a series idea and three loglines before any work starts.</p>
+  <p data-r style="color:var(--mute);max-width:34em;margin:18px auto 0;font-size:17px">Tell us about the product and the buyer. Within 24 hours we reply with questions and the next step. You pay only after the pilot is delivered.</p>
   <button class="orb" id="orb" type="button" data-r><b>Start a pilot</b><small>$950 · 5 days</small></button>
   <form class="brief" id="brief" hidden>
     <div class="r2"><label>Your name<input id="fn" autocomplete="name" required></label><label>Brand or website<input id="fb" required></label></div>
-    <label>What do you need?<select id="fs"><option>Pilot week: mini-drama series</option><option>Monthly series plan</option><option>UGC ads</option><option>3D product film</option><option>Animation</option></select></label>
+    <label>What do you need?<select id="fs"><option>Pilot week: mini-drama series</option><option>Monthly series plan</option><option>UGC ads</option><option>3D product film</option><option>Animation</option><option>Not sure yet, advise me</option></select></label>
     <label>Product and audience<textarea id="fd" placeholder="What you sell, who buys it, where the ads will run"></textarea></label>
     <button class="btn p" type="submit">Copy my brief <i>→</i></button>
   </form>
   <div class="next" data-r>
     <div><span class="mono k">Within 24h</span><b>We reply</b><p>Questions about your product, buyer and claims.</p></div>
-    <div><span class="mono k">Day 1–2</span><b>Three loglines</b><p>Series ideas for your brand. You pick one.</p></div>
+    <div><span class="mono k">Day 1–2</span><b>Research &amp; ideas</b><p>A competitor scan and three series ideas. You pick one.</p></div>
     <div><span class="mono k">Day 5</span><b>Pilot delivered</b><p>Up to 5 minutes of your series. Then decide.</p></div>
   </div>
   <div class="crow" data-r>
@@ -646,7 +674,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
 <footer><div class="wrap"><div class="fgrid">
   <div><span class="mono k">Studio</span><p>AI video production for brands. Warsaw, working with US teams.</p></div>
   <div><span class="mono k">Explore</span><p><a href="#work">Work</a><br><a href="#who">Why series</a><br><a href="#how">Process</a><br><a href="#pricing">Pricing</a></p></div>
-  <div><span class="mono k">Formats</span><p>Mini-drama series<br>UGC ads · Game worlds<br>Motion · Cinematic</p></div>
+  <div><span class="mono k">Formats</span><p>Mini-drama series · UGC ads<br>3D product films · Animation<br>Game worlds · Cinematic</p></div>
   <div><span class="mono k">Contact</span><p>miros987511@gmail.com</p><a class="btn p" href="#contact" style="margin-top:12px">Start a pilot <i>→</i></a></div>
 </div>
 <div class="giant" aria-hidden="true">PLOTLINE<span>.</span></div>
@@ -688,7 +716,7 @@ $('#now').addEventListener('click',()=>playV(NOW[ni][0],false));
 const ROT=['wellness','fintech','beauty','e-commerce','app','DTC'];let ri=0;
 if(!reduce)setInterval(()=>{const r=$('#rot');r.classList.add('out');setTimeout(()=>{ri=(ri+1)%ROT.length;r.textContent=ROT[ri];r.classList.remove('out')},400)},2200);
 /* marquee */
-const MQ=[['Mini-drama','series'],['Plot','placement'],['UGC','ads'],['Game','worlds'],['Motion','end cards'],['Cinematic','16:9'],['Hook in','3 seconds']];
+const MQ=[['Mini-drama','series'],['Plot','placement'],['UGC','ads'],['3D','product films'],['Competitor','research'],['Hook','testing'],['Cinematic','16:9'],['Hook in','3 seconds']];
 const mq=MQ.map(([a,b])=>`<span>${a} <em>${b}</em> ✦</span>`).join('');$('#mq').innerHTML=mq+mq;
 const M2=['Hook first','Story second','Product last','Credits included','Pilot in 5 days','Made in Warsaw','Shipped to US brands'];const m2=M2.map(x=>`<span>${x} ●</span>`).join('');$('#mq2').innerHTML=m2+m2;
 
@@ -758,11 +786,11 @@ $('#niche').innerHTML=N.map((n,i)=>`<div class="nc" data-r style="--d:${(i%3)*.0
 /* process */
 const poster=v=>`background-image:url(m/${v}.jpg)`;
 const ST=[
- {d:'Mon',t:'Brief',w:'Producer',p:'Product, buyer, approved claims, volume.',m:`<span class="bub">What do you sell?</span><span class="bub me">Capsules, US women 30+</span><div style="clear:both"></div><div class="ln a"></div><div class="ln"></div><div class="ln" style="width:70%"></div>`},
+ {d:'Mon',t:'Research & brief',w:'Producer',p:'Your niche, competitors’ ads, buyer and approved claims.',m:`<span class="bub">What do you sell?</span><span class="bub me">Capsules, US women 30+</span><div style="clear:both"></div><div class="ln a"></div><div class="ln"></div><div class="ln" style="width:70%"></div>`},
  {d:'Tue',t:'Story & storyboard',w:'You approve',p:'Three loglines, the script and a short storyboard.',m:`<div class="sb">${['s_oncredit','s_nightshift','s_apt4b','s_mistress','s_boarding','u_pipes'].map((v,i)=>`<div data-n="${i+1}" style="${poster(v)}"></div>`).join('')}</div>`},
  {d:'Wed',t:'Cast & locations',w:'Lead artist',p:'Characters, locations, staging maps, key frames.',m:`<div class="cast"><div style="${poster('s_boarding')}"><span>Meg</span></div><div style="${poster('s_mistress')}"><span>Dana</span></div><div style="${poster('s_summons')}"><span>Loc 01</span></div></div>`},
  {d:'Thu',t:'Generation',w:'Lead artist',p:'Episodes generated scene by scene, 9:16.',m:`<div class="ren" style="${poster('s_vacation')}"></div><div class="pbar"><i></i></div>`},
- {d:'Fri',t:'Edit, check, deliver',w:'Second check',p:'Cut, sound, captions, offer, end card. Up to two revisions.',m:`<div class="trk"><div class="v"><span style="flex:3"></span><span style="flex:2"></span><span style="flex:4"></span></div><div class="a"><span style="flex:9"></span></div><div class="t"><span style="flex:2;margin-left:60%"></span></div><div class="v"><span style="flex:5"></span><span style="flex:4"></span></div></div><span class="ok">✓ Delivered</span>`}];
+ {d:'Fri',t:'Deliver & measure',w:'Second check',p:'Cut, sound, captions, hook variants. After launch, we read the numbers.',m:`<div class="trk"><div class="v"><span style="flex:3"></span><span style="flex:2"></span><span style="flex:4"></span></div><div class="a"><span style="flex:9"></span></div><div class="t"><span style="flex:2;margin-left:60%"></span></div><div class="v"><span style="flex:5"></span><span style="flex:4"></span></div></div><span class="ok">✓ Delivered</span>`}];
 $('#rule').insertAdjacentHTML('beforeend',ST.map((s,i)=>`<div class="day" id="dy${i}"><i>${i+1}</i><span class="mono">${s.d}</span></div>`).join(''));
 $('#stages').innerHTML=ST.map((s,i)=>`<div class="sg" id="sg${i}"><div class="mk">${s.m}</div><span class="who mono">${s.d} · ${s.w}</span><b>${s.t}</b><p>${s.p}</p></div>`).join('');
 let step=-1,pT=0,pOn=false;
@@ -771,10 +799,10 @@ new IntersectionObserver(es=>es.forEach(x=>{pOn=x.isIntersecting;if(pOn&&step<0)
 if(reduce||innerWidth<1000)setStep(4);
 
 /* pricing cards */
-const PC=[{tag:'Start here',b:'No upfront payment',h:'Pilot week',p:'$950',s:'',per:'Up to 5 minutes of your series in 5 working days. Pay within 3 days of delivery.',l:['Story idea, script, storyboard','Characters, locations, edit','Watermarked preview until paid','One pilot per brand'],c:'Book a pilot week',href:'#contact'},
-{tag:'Best value',b:'Most chosen',feat:1,h:'Monthly series',p:'$155',s:'/ min',per:'From $3,800 a month for 20 minutes. Price per minute drops as volume grows.',l:['Weekly episodes, recurring cast','Lead producer + second check','Unused minutes roll over 1 month','3-month term, 30 days notice'],c:'Build your month',href:'#calc'},
+const PC=[{tag:'Start here',b:'No upfront payment',h:'Pilot week',p:'$950',s:'',per:'Up to 5 minutes of your series in 5 working days. Pay within 3 days of delivery.',l:['Niche & competitor scan','Story, script, storyboard','Characters, locations, edit','Watermarked preview until paid'],c:'Book a pilot week',href:'#contact'},
+{tag:'Best value',b:'Best rate',feat:1,h:'Monthly series',p:'$155',s:'/ min',per:'From $3,800 a month for 20 minutes. Price per minute drops as volume grows.',l:['Weekly episodes, recurring cast','Hook variants on every episode','Weekly performance read-out','Unused minutes roll over 1 month','3-month term, 30 days notice'],c:'Build your month',href:'#calc'},
 {tag:'One-off',b:'50% upfront',h:'Single videos',p:'$190',s:'from',per:'Spot up to 30 seconds. A full episode up to 1 minute is $290, +$250 per extra minute.',l:['UGC, ad, 3D or animation','Script from scratch included','Per-video add-ons: extra format, 2nd hook','24h rush +50%'],c:'Price a video',href:'#calc'}];
-const PCM=['5 minutes of your series in 5 days. Pay after delivery.','From $3,800 a month. Rate drops with volume.','Spot $190 · 1-min video $290.'];
+const PCM=['Research + 5 minutes of your series in 5 days. Pay after.','From $3,800 a month. Rate drops with volume.','Spot $190 · 1-min video $290.'];
 $('#prc').innerHTML=PC.map((c,i)=>`<div class="slot" data-r style="--d:${i*.08}s"><div class="card${c.feat?' feat':''}"><div class="cin"><div class="tag mono"><span>${c.tag}</span><b>${c.b}</b></div><h3>${c.h}</h3><div class="pr">${c.s=='from'?'<small>from </small>':''}${c.p}${c.s&&c.s!='from'?`<small>${c.s}</small>`:''}</div><p class="per">${MOB?PCM[i]:c.per}</p><ul>${(MOB?c.l.slice(0,3):c.l).map(x=>`<li>${x}</li>`).join('')}</ul><span class="gap"></span><a class="btn${c.feat?' p':''}" href="${c.href}">${c.c} <i>→</i></a></div></div></div>`).join('');
 
 
@@ -818,9 +846,9 @@ $$('#cs .tog').forEach(b=>b.addEventListener('click',()=>{C[b.dataset.t]=!C[b.da
 calc();
 
 /* faq */
-const Q=[["Will viewers know it's an ad?",'The story plays like a drama until the final scene. Then the ad is direct and clearly marked, with a disclaimer. We hide the twist, not the advertising.'],['Which claims can you use?','Only the claims you approve in writing. No promised results, no before-and-after, no invented testimonials.'],['Who owns the videos?','You do. Rights transfer once the invoice is paid.'],['What do I need to provide?','Product photos or a link, the claims you approve, and who your buyer is.'],['Can we stop after the pilot?','Yes. You pay for the pilot week and decide. Monthly plans run 3 months, with 30 days notice to cancel.'],['Do you work with agencies?','Yes, including white-label production under your agency name.']];
+const Q=[['How do you make sure the videos sell?','We start from what already works in your niche, test several hooks per episode and read your ad results after launch. No one can promise sales, but every round is built on numbers, not taste.'],['Do you run the ads?','Your team or media buyer runs them. Share view access or a weekly export, and we read hook rate, hold, CTR and cost per result to plan the next episodes.'],["Will viewers know it's an ad?",'The story plays like a drama until the final scene. Then the ad is direct and clearly marked, with a disclaimer. We hide the twist, not the advertising.'],['Which claims can you use?','Only the claims you approve in writing. No promised results, no before-and-after, no invented testimonials.'],['Who owns the videos?','You do. Rights transfer once the invoice is paid.'],['What do I need to provide?','Product photos or a link, the claims you approve, and who your buyer is.'],['Can we stop after the pilot?','Yes. You pay for the pilot week and decide. Monthly plans run 3 months, with 30 days notice to cancel.'],['Do you work with agencies?','Yes, including white-label production under your agency name.']];
 const acH=(x,i)=>`<div class="ac"><button type="button" class="ach" aria-expanded="false"><span class="n mono">${String(i+1).padStart(2,'0')}</span><b>${x[0]}</b><span class="pl">+</span></button><div class="acb"><div class="aci"><p class="acp">${x[1]}</p></div></div></div>`;
-$('#qa1').innerHTML=Q.slice(0,3).map((x,i)=>acH(x,i)).join('');$('#qa2').innerHTML=Q.slice(3).map((x,i)=>acH(x,i+3)).join('');
+$('#qa1').innerHTML=Q.slice(0,4).map((x,i)=>acH(x,i)).join('');$('#qa2').innerHTML=Q.slice(4).map((x,i)=>acH(x,i+4)).join('');
 $$('#faq .acl').forEach(l=>l.addEventListener('click',e=>{const h=e.target.closest('.ach');if(!h)return;const a=h.parentElement,o=!a.classList.contains('open');a.classList.toggle('open',o);h.setAttribute('aria-expanded',o)}));
 /* contact */
 $('#orb').addEventListener('click',()=>{const f=$('#brief');f.hidden=false;$('#fn').focus();f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
