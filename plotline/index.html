@@ -68,25 +68,22 @@ section{padding-block:clamp(64px,8vw,120px)}
 </style>
 <style>
 #pl{display:none}
-html.pl #pl{display:block;position:fixed;inset:0;z-index:500;pointer-events:auto;--r:0px;
- -webkit-mask:radial-gradient(circle at var(--mx,50%) var(--my,62%),transparent var(--r),#000 calc(var(--r) + 1px));mask:radial-gradient(circle at var(--mx,50%) var(--my,62%),transparent var(--r),#000 calc(var(--r) + 1px))}
-@property --r{syntax:'<length>';inherits:false;initial-value:0px}
+html.pl #pl{display:block;position:fixed;inset:0;z-index:500;pointer-events:auto}
+#pl canvas{position:absolute;inset:0;width:100%;height:100%;display:none}#pl.go canvas{display:block}#pl.go .bg,#pl.go .flr,#pl.go .wm{display:none}
 html.lock,html.lock body{overflow:hidden;touch-action:none;overscroll-behavior:none}
 #pl .bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 62%,rgba(255,77,46,.08),transparent 70%),#070708}
 #pl .flr{position:absolute;left:50%;top:62%;width:120px;height:1px;margin-left:-60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
 #pl .sh{position:absolute;left:50%;top:62%;width:44px;height:10px;margin:-5px 0 0 -22px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,46,.55),transparent);filter:blur(2px)}
 #pl .dr{position:absolute;left:50%;top:62%;width:26px;height:26px;margin:-26px 0 0 -13px;border-radius:50%;transform-origin:50% 100%;
  background:radial-gradient(circle at 35% 30%,#ffd9b8 0 12%,#ff8a4d 30%,#ff4d2e 62%,#c92a12 100%);box-shadow:0 0 22px rgba(255,77,46,.8),0 0 60px rgba(255,77,46,.35)}
-#pl .wave{position:absolute;left:50%;top:62%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;transform:scale(0);
- background:radial-gradient(circle,#ff6a35 0 55%,#ff4d2e 70%,#e8391c 100%);box-shadow:0 0 80px rgba(255,77,46,.6)}
 #pl i.sp{position:absolute;left:50%;top:62%;width:7px;height:7px;margin:-7px 0 0 -3.5px;border-radius:50%;background:#ff7a45;box-shadow:0 0 10px #ff4d2e;opacity:0}
 #pl .wm{position:absolute;left:0;right:0;top:calc(62% + 34px);text-align:center;font:400 13px var(--mono);letter-spacing:.32em;color:#5d5b57;text-transform:uppercase}
 </style>
 </head>
 <body>
-<div id="pl" aria-hidden="true"><div class="bg"></div><div class="flr"></div><div class="sh"></div><div class="wave"></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><div class="dr"></div><div class="wm">Plotline</div></div>
+<div id="pl" aria-hidden="true"><div class="bg"></div><div class="flr"></div><div class="sh"></div><canvas></canvas><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><div class="dr"></div><div class="wm">Plotline</div></div>
 <script>(function(){var d=document.documentElement;if(!d.classList.contains('pl'))return;
-var P=document.getElementById('pl'),dr=P.querySelector('.dr'),sh=P.querySelector('.sh'),wv=P.querySelector('.wave'),wm=P.querySelector('.wm'),sps=P.querySelectorAll('.sp'),n=0,ready=false,T0=performance.now();
+var P=document.getElementById('pl'),dr=P.querySelector('.dr'),sh=P.querySelector('.sh'),wm=P.querySelector('.wm'),sps=P.querySelectorAll('.sp'),n=0,ready=false,T0=performance.now();
 var loaded=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)});
 Promise.all([window.__fontsOk,new Promise(function(r){if(document.readyState!=='loading')r();else addEventListener('DOMContentLoaded',r)})]).then(function(){
   Promise.race([loaded,new Promise(function(r){setTimeout(r,900)})]).then(function(){ready=true})});
@@ -98,15 +95,29 @@ function bounce(){var h=n?H*.82:H;
  a.onfinish=function(){if(!done)bounce()}}
 var done=false;
 function splash(){done=true;
- dr.animate([{transform:'translateY(0) scale(1.35,.62)'},{transform:'translateY(0) scale(2.6,.18)',opacity:1},{transform:'translateY(0) scale(3,.1)',opacity:0}],{duration:260,fill:'forwards',easing:'ease-out'});
- sps.forEach(function(s,i){var ang=Math.PI*(1.08+i*.168),dist=60+Math.random()*50;s.animate([{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:1,transform:'translate('+Math.cos(ang)*dist+'px,'+(Math.sin(ang)*dist*.9)+'px) scale(.8)',offset:.55},{opacity:0,transform:'translate('+Math.cos(ang)*dist*1.3+'px,'+(Math.sin(ang)*dist*.6+24)+'px) scale(.3)'}],{duration:620,fill:'forwards',easing:'cubic-bezier(.2,.7,.4,1)'})});
- wm.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});
- var R=Math.hypot(innerWidth,innerHeight)*1.15/10;
- wv.animate([{transform:'scale(0)'},{transform:'scale('+R+')'}],{duration:720,fill:'forwards',easing:'cubic-bezier(.6,0,.35,1)',delay:60});
- setTimeout(function(){d.classList.add('fr');window.dispatchEvent(new Event('scroll'))},520);
- var full=Math.hypot(innerWidth,innerHeight)*1.1;
- var m=P.animate([{'--r':'0px'},{'--r':full+'px'}],{duration:760,delay:380,fill:'forwards',easing:'cubic-bezier(.55,0,.25,1)'});
- m.onfinish=function(){d.classList.remove('pl','lock');P.remove();try{sessionStorage.setItem('plSeen','1')}catch(e){}}}
+ var cv=P.querySelector('canvas'),g=cv.getContext('2d'),W=innerWidth,H2=innerHeight,dpr=Math.min(devicePixelRatio||1,1.5);cv.width=W*dpr|0;cv.height=H2*dpr|0;g.setTransform(dpr,0,0,dpr,0,0);
+ var r0=dr.getBoundingClientRect(),cx=r0.left+r0.width/2,cy=r0.bottom-3;
+ var far=Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H2-cy),Math.hypot(W-cx,H2-cy))*1.25;
+ var K=[[2,.09],[3,.07],[5,.05],[7,.035],[11,.02]].map(function(k){return{n:k[0],a:k[1],p:Math.random()*6.28,w:(Math.random()<.5?-1:1)*(1.2+Math.random()*1.6)}});
+ var F=[0,1,2,3,4].map(function(i){return{th:-Math.PI/2+(i-2)*.9+(Math.random()-.5)*.5,a:.12+Math.random()*.1,wd:.18+Math.random()*.12}});
+ dr.animate([{transform:'translateY(0) scale(1.35,.62)'},{transform:'translateY(0) scale(2.4,.2)',opacity:.9},{transform:'translateY(0) scale(2.8,.1)',opacity:0}],{duration:240,fill:'forwards',easing:'ease-out'});
+ sh.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'});
+ sps.forEach(function(s,i){var ang=Math.PI*(1.1+i*.16),dist=40+Math.random()*40;s.animate([{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:1,transform:'translate('+Math.cos(ang)*dist+'px,'+(Math.sin(ang)*dist)+'px) scale(.7)',offset:.5},{opacity:0,transform:'translate('+Math.cos(ang)*dist*1.25+'px,'+(Math.sin(ang)*dist*.5+18)+'px) scale(.2)'}],{duration:560,fill:'forwards',easing:'cubic-bezier(.2,.7,.4,1)'})});
+ P.classList.add('go');var T=performance.now(),D=2000,flag=false;
+ function rad(th,t,base){var r=1;for(var i=0;i<K.length;i++){var k=K[i];r+=k.a*(1-t*.85)*Math.sin(k.n*th+k.p+k.w*t*4)}
+  for(var j=0;j<F.length;j++){var f=F[j],d=Math.atan2(Math.sin(th-f.th),Math.cos(th-f.th));r+=f.a*(1-t)*Math.exp(-(d*d)/(f.wd*f.wd))}
+  return base*r}
+ function path(base,t){g.beginPath();var N=96;for(var i=0;i<=N;i++){var th=i/N*6.2832,r=rad(th,t,base),x=cx+Math.cos(th)*r,y=cy+Math.sin(th)*r*(.62+.38*Math.min(1,t*2.2));i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()}
+ function fr(now){var t=Math.min(1,(now-T)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,base=12+far*e;
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H2);g.fillStyle='#070708';g.fillRect(0,0,W,H2);
+  var gl=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(60,base*1.3));gl.addColorStop(0,'rgba(255,77,46,'+(.18*(1-t))+')');gl.addColorStop(1,'rgba(255,77,46,0)');g.fillStyle=gl;g.fillRect(0,0,W,H2);
+  g.globalCompositeOperation='destination-out';path(base,t);g.filter='blur('+(2+6*e)+'px)';g.fillStyle='#000';g.fill();g.filter='none';
+  g.globalCompositeOperation='source-over';path(base,t);var al=1-Math.pow(t,1.6);
+  g.shadowColor='rgba(255,90,40,'+al+')';g.shadowBlur=24;g.lineWidth=3.2-1.6*t;var sg=g.createLinearGradient(cx-base,cy,cx+base,cy);sg.addColorStop(0,'rgba(255,61,31,'+al+')');sg.addColorStop(.5,'rgba(255,154,61,'+al+')');sg.addColorStop(1,'rgba(255,61,31,'+al+')');g.strokeStyle=sg;g.stroke();
+  g.shadowBlur=0;g.lineWidth=18;g.strokeStyle='rgba(255,77,46,'+(.12*al)+')';g.stroke();
+  if(!flag&&t>.4){flag=true;d.classList.add('fr');window.dispatchEvent(new Event('scroll'))}
+  if(t<1)requestAnimationFrame(fr);else{d.classList.remove('pl','lock');P.remove();try{sessionStorage.setItem('plSeen','1')}catch(e){}}}
+ setTimeout(function(){requestAnimationFrame(fr)},90)}
 bounce();
 setTimeout(function(){if(!done)splash()},4000);
 })()</script>
