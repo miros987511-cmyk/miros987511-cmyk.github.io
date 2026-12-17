@@ -506,11 +506,11 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
 .cg{display:grid;gap:20px}.cg[hidden]{display:none}
 .fl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--mute);margin-bottom:10px}
 .fl .val{font:800 30px/1 var(--display);color:var(--fg);letter-spacing:.01em}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;margin:0 0 10px;padding:0;border:0;min-height:0;touch-action:pan-y}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer;margin:0 0 10px;padding:0;border:0;min-height:0;touch-action:pan-y;pointer-events:none}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--acc) 0 var(--f,20%),#2a2a30 var(--f,20%) 100%)}
 input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#2a2a30}input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--acc)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--fg);border:7px solid var(--acc);margin-top:-11px;box-shadow:0 0 22px rgba(255,77,46,.8)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--fg);border:7px solid var(--acc)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--fg);border:7px solid var(--acc);margin-top:-13px;box-shadow:0 0 22px rgba(255,77,46,.8);pointer-events:auto;cursor:grab;touch-action:none;width:32px;height:32px}
+input[type=range]::-moz-range-thumb{pointer-events:auto;cursor:grab;width:18px;height:18px;border-radius:50%;background:var(--fg);border:7px solid var(--acc)}
 .qrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .qty{display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
 .qty button{width:44px;height:44px;border-radius:50%;border:0;background:#1d1d22;color:var(--fg);font-size:22px;cursor:pointer}.qty button:hover{background:var(--acc);color:var(--ink)}
@@ -715,6 +715,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
  /* pricing: swipe one plan at a time */
  .prc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(50% - 50vw);padding:6px 9vw 10px;scrollbar-width:none;max-width:none}.prc::-webkit-scrollbar{display:none}
  .prc .slot{flex:0 0 82vw;scroll-snap-align:center;scroll-snap-stop:always}
+ .prc .slot[data-r]{translate:none!important;rotate:none!important;scale:none!important;filter:none!important;opacity:1!important;transition:none!important}
  .card{transform:none!important}.cin{padding:20px;text-align:center}
  .card .tag{justify-content:center;flex-wrap:wrap}.card h3{margin-top:10px;font-size:26px}.card .pr{justify-content:center;font-size:60px}
  .card .per{min-height:0;font-size:15px}.card ul{margin-top:14px;padding-top:12px;font-size:14.5px;text-align:left}
@@ -1106,5 +1107,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lng.classList.remove
 set(pick(),false);
 })();
 </script>
+<script>(function(){const p=document.getElementById('prc');if(!p)return;let t;let down=0;p.addEventListener('touchstart',()=>down=1,{passive:true});addEventListener('touchend',()=>{down=0;q()},{passive:true});addEventListener('touchcancel',()=>{down=0;q()},{passive:true});const fix=()=>{if(innerWidth>900||down)return;const c=p.scrollLeft+p.clientWidth/2;let best=null,d=1e9;const pl=p.getBoundingClientRect().left;[...p.children].forEach(s=>{const r=s.getBoundingClientRect(),m=r.left-pl+p.scrollLeft+r.width/2,x=Math.abs(m-c);if(x<d){d=x;best=m}});if(best!=null&&d>2)p.scrollTo({left:best-p.clientWidth/2,behavior:'smooth'})};const q=()=>{clearTimeout(t);t=setTimeout(fix,140)};p.addEventListener('scroll',q,{passive:true});p.addEventListener('scrollend',q);addEventListener('resize',q);})();</script>
 </body>
 </html>
