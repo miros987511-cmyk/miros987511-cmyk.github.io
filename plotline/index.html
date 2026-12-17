@@ -151,28 +151,38 @@ nav.op .burg i{background:transparent}nav.op .burg i::before{transform:translate
 
 <!-- SYSTEM: what the client buys -->
 <style>
-.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
-.sy{position:relative;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2vw,28px);background:rgba(12,12,14,.88);display:flex;flex-direction:column;gap:10px;transition:border-color .4s,transform .6s var(--ease),box-shadow .6s}
-.sy:hover{border-color:rgba(255,77,46,.6);transform:translateY(-6px);box-shadow:0 40px 90px -45px rgba(255,77,46,.7)}
+.sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px;position:relative}
+.sy{position:relative;z-index:1;border:1px solid transparent;border-radius:24px;padding:clamp(20px,2vw,28px);background:rgba(12,12,14,.88);display:flex;flex-direction:column;gap:10px;transition:border-color .4s,transform .6s var(--ease),box-shadow .6s}
+.sy{transition:background .9s var(--ease),box-shadow .9s var(--ease)}
+.sy .n{transition:color .8s,text-shadow .8s,-webkit-text-stroke-color .8s}
+.sy.lit{background:radial-gradient(120% 80% at 50% 0%,rgba(255,77,46,.16),transparent 60%),rgba(14,12,12,.92);box-shadow:0 40px 90px -50px rgba(255,77,46,.75)}
+.sy.lit .n{color:var(--acc);text-shadow:0 0 26px rgba(255,77,46,.6)}
+.sy .get{transition:border-color .8s}.sy.lit .get{border-color:rgba(255,77,46,.45)}
+.sysvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.sysvg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sysvg .base{stroke:var(--line);stroke-width:1.2}
+.sysvg .glow{stroke:var(--acc);stroke-width:7;opacity:.28;filter:blur(5px)}
+.sysvg .liq{stroke:url(#liqg);stroke-width:2.2}
+.sysvg .hd{fill:#fff4ea;filter:drop-shadow(0 0 6px #ff8a4d) drop-shadow(0 0 14px #ff4d2e);transition:opacity .4s}
+.sysvg .hd.off{opacity:0}
 .sy .n{font:400 64px/.9 var(--display);color:transparent;-webkit-text-stroke:1.2px var(--acc)}
 .sy .k{color:var(--acc)}
 .sy b{font:400 clamp(24px,2.1vw,32px)/1.05 var(--display);text-transform:uppercase}
 .sy p{color:var(--mute);font-size:15px}
 .sy .get{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:#cfcdc8}.sy .get span{color:var(--mute);font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
-.sy:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-size:13px;font-weight:700;z-index:2}
 .loop{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--mute)}
 .loop .chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:13px var(--mono);color:var(--fg);background:rgba(255,255,255,.03)}
 .loop .chip.hot{border-color:rgba(255,77,46,.6);color:var(--acc)}
-@media(max-width:1000px){.sys{grid-template-columns:1fr 1fr}.sy:nth-child(2)::after{display:none}}
-@media(max-width:760px){.sys{grid-template-columns:1fr;gap:10px}.sy{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:16px;text-align:left}.sy .n{grid-row:span 3;font-size:48px}.sy .get{grid-column:2;padding-top:8px}.sy p{display:none}.sy:not(:last-child)::after{display:none}.loop .chip{font-size:12px;padding:7px 11px}}
+@media(max-width:1000px){.sys{grid-template-columns:1fr;gap:40px;max-width:640px;margin-inline:auto}}
+@media(max-width:760px){.sys{grid-template-columns:1fr;gap:36px}.sy{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:16px;text-align:left}.sy .n{grid-row:span 3;font-size:48px}.sy .get{grid-column:2;padding-top:8px}.sy p{display:none}.loop .chip{font-size:12px;padding:7px 11px}}
 </style>
 <section id="sys"><div class="wrap">
   <div class="sh"><div><div class="mono eyebrow" data-r>What you are buying</div><h2 data-r>Not a video. <span class="it acc">A system</span> built to sell.</h2></div><p data-r>Every episode starts with research and ends with your ad numbers. The video is the middle part.</p></div>
-  <div class="sys">
-    <div class="sy" data-r><span class="n">01</span><span class="k mono">Research</span><b>Niche &amp; competitors</b><p>We study the ads already running in your niche: which hooks hold, which offers convert, and the story nobody is telling yet.</p><div class="get"><span>You get</span>Competitor ad map and three series ideas</div></div>
-    <div class="sy" data-r style="--d:.08s"><span class="n">02</span><span class="k mono">Production</span><b>Story &amp; video</b><p>Mini-dramas, UGC, 3D product films or animation, written around your buyer's problem and your approved claims.</p><div class="get"><span>You get</span>Scripts, cast, finished episodes in 9:16</div></div>
-    <div class="sy" data-r style="--d:.16s"><span class="n">03</span><span class="k mono">Testing</span><b>Hook variants</b><p>Episodes ship with alternate openings, so you learn which first three seconds stop your buyer.</p><div class="get"><span>You get</span>Ready-to-test hook versions</div></div>
-    <div class="sy" data-r style="--d:.24s"><span class="n">04</span><span class="k mono">Analytics</span><b>Read &amp; improve</b><p>After launch we read your ad results and write the next episodes from what actually worked.</p><div class="get"><span>You get</span>A weekly read-out and the next round</div></div>
+  <div class="sys" data-r>
+    <div class="sy"><span class="n">01</span><span class="k mono">Research</span><b>Niche &amp; competitors</b><p>We study the ads already running in your niche: which hooks hold, which offers convert, and the story nobody is telling yet.</p><div class="get"><span>You get</span>Competitor ad map and three series ideas</div></div>
+    <div class="sy"><span class="n">02</span><span class="k mono">Production</span><b>Story &amp; video</b><p>Mini-dramas, UGC, 3D product films or animation, written around your buyer's problem and your approved claims.</p><div class="get"><span>You get</span>Scripts, cast, finished episodes in 9:16</div></div>
+    <div class="sy"><span class="n">03</span><span class="k mono">Testing</span><b>Hook variants</b><p>Episodes ship with alternate openings, so you learn which first three seconds stop your buyer.</p><div class="get"><span>You get</span>Ready-to-test hook versions</div></div>
+    <div class="sy"><span class="n">04</span><span class="k mono">Analytics</span><b>Read &amp; improve</b><p>After launch we read your ad results and write the next episodes from what actually worked.</p><div class="get"><span>You get</span>A weekly read-out and the next round</div></div>
   </div>
   <div class="loop" data-r><span class="mono">We track what your ads account measures:</span><span class="chip hot">3-sec hook rate</span><span class="chip">Hold to the end</span><span class="chip">CTR</span><span class="chip">Cost per lead</span><span class="chip hot">Cost per sale</span><span class="chip">ROAS</span></div>
 </div></section>
@@ -879,6 +889,40 @@ const prog=$('#prog'),navA=$$('.pill ul a');
 addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${(scrollY/h).toFixed(4)})`},{passive:true});
 const nio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['work','who','how','pricing','faq'].forEach(id=>nio.observe(document.getElementById(id)));
+/* system block: liquid outline fill */
+(function(){const box=document.querySelector('.sys');if(!box)return;const cards=[...box.querySelectorAll('.sy')];
+ const NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','sysvg');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<defs><linearGradient id="liqg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff3d1f"/><stop offset=".55" stop-color="#ff6a35"/><stop offset="1" stop-color="#ffb35a"/></linearGradient></defs><path class="base b1"/><path class="base b2"/><path class="glow g1"/><path class="glow g2"/><path class="liq l1"/><path class="liq l2"/><circle class="hd h1 off" r="3.2"/><circle class="hd h2 off" r="3.2"/>';
+ box.appendChild(svg);
+ const q=c=>svg.querySelector(c);let L=1,ends=[],cur=0,tgt=0,P1,P2;
+ function build(){const W=box.offsetWidth,H=box.offsetHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const R=cards.map(c=>({x:c.offsetLeft+.5,y:c.offsetTop+.5,w:c.offsetWidth-1,h:c.offsetHeight-1}));
+  const hor=R.length>1&&Math.abs(R[1].y-R[0].y)<4,r=24,f=14;let a='',b='',ea=[];
+  const g=q('#liqg');if(hor){g.setAttribute('x1',0);g.setAttribute('y1',0);g.setAttribute('x2',W);g.setAttribute('y2',0)}else{g.setAttribute('x1',0);g.setAttribute('y1',0);g.setAttribute('x2',0);g.setAttribute('y2',H)}
+  R.forEach((c,i)=>{const n=R[i+1],X=c.x,Y=c.y,X2=c.x+c.w,Y2=c.y+c.h;
+   if(hor){const m=Y+c.h/2;
+    if(!i){a+=`M${X} ${m}`;b+=`M${X} ${m}`}
+    a+=`L${X} ${Y+r}A${r} ${r} 0 0 1 ${X+r} ${Y}L${X2-r} ${Y}A${r} ${r} 0 0 1 ${X2} ${Y+r}`;
+    b+=`L${X} ${Y2-r}A${r} ${r} 0 0 0 ${X+r} ${Y2}L${X2-r} ${Y2}A${r} ${r} 0 0 0 ${X2} ${Y2-r}`;
+    if(n){a+=`L${X2} ${m-f}Q${X2} ${m} ${X2+f} ${m}L${n.x-f} ${m}Q${n.x} ${m} ${n.x} ${m-f}`;b+=`L${X2} ${m+f}Q${X2} ${m} ${X2+f} ${m}L${n.x-f} ${m}Q${n.x} ${m} ${n.x} ${m+f}`;ea.push(a+`L${X2} ${m-f}`)}
+    else{a+=`L${X2} ${m}`;b+=`L${X2} ${m}`;ea.push(a)}
+   }else{const m=X+c.w/2;
+    if(!i){a+=`M${m} ${Y}`;b+=`M${m} ${Y}`}
+    a+=`L${X+r} ${Y}A${r} ${r} 0 0 0 ${X} ${Y+r}L${X} ${Y2-r}A${r} ${r} 0 0 0 ${X+r} ${Y2}`;
+    b+=`L${X2-r} ${Y}A${r} ${r} 0 0 1 ${X2} ${Y+r}L${X2} ${Y2-r}A${r} ${r} 0 0 1 ${X2-r} ${Y2}`;
+    if(n){a+=`L${m-f} ${Y2}Q${m} ${Y2} ${m} ${Y2+f}L${m} ${n.y-f}Q${m} ${n.y} ${m-f} ${n.y}`;b+=`L${m+f} ${Y2}Q${m} ${Y2} ${m} ${Y2+f}L${m} ${n.y-f}Q${m} ${n.y} ${m+f} ${n.y}`;ea.push(a+`L${m-f} ${Y2}`)}
+    else{a+=`L${m} ${Y2}`;b+=`L${m} ${Y2}`;ea.push(a)}}});
+  ['b1','g1','l1'].forEach(k=>q('.'+k).setAttribute('d',a));['b2','g2','l2'].forEach(k=>q('.'+k).setAttribute('d',b));
+  P1=q('.l1');P2=q('.l2');L=P1.getTotalLength();const L2=P2.getTotalLength();
+  const tmp=document.createElementNS(NS,'path');svg.appendChild(tmp);ends=ea.map(d=>{tmp.setAttribute('d',d);return tmp.getTotalLength()/L});tmp.remove();
+  [['.l1','.g1',L],['.l2','.g2',L2]].forEach(([l,gl,len])=>[l,gl].forEach(k=>{const p=q(k);p.style.strokeDasharray=len+' '+len;p.dataset.len=len}));draw(cur)}
+ function draw(p){[['.l1','.g1','.h1'],['.l2','.g2','.h2']].forEach(([l,gl,h])=>{const len=+q(l).dataset.len;q(l).style.strokeDashoffset=q(gl).style.strokeDashoffset=len*(1-p);
+   const hd=q(h);if(p>.002&&p<.998){const pt=q(l).getPointAtLength(len*p);hd.setAttribute('cx',pt.x);hd.setAttribute('cy',pt.y);hd.classList.remove('off')}else hd.classList.add('off')});
+  cards.forEach((c,i)=>c.classList.toggle('lit',p>=ends[i]-.004))}
+ function target(){const r=box.getBoundingClientRect(),vh=innerHeight;tgt=Math.max(0,Math.min(1,(vh*.82-r.top)/(r.height+vh*.25)))}
+ (function loop(){cur+=(tgt-cur)*.075;if(Math.abs(tgt-cur)<.0005)cur=tgt;draw(cur);requestAnimationFrame(loop)})();
+ addEventListener('scroll',target,{passive:true});addEventListener('resize',()=>{build();target()});
+ build();target();document.fonts&&document.fonts.ready.then(()=>{build()});setTimeout(build,1500)})();
 /* ===== mobile layer ===== */
 if(MOB){
  // format cards: background video plays in view
