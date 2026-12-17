@@ -640,14 +640,14 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
  /* process: vertical timeline */
  .pipe{border:0;background:none;padding:0}.rule{display:none}
  .stages{display:grid;grid-template-columns:1fr;gap:0;position:relative;padding-left:34px}
- .stages::before,.stages::after{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:2px;background:var(--line)}
- .stages::after{background:linear-gradient(180deg,var(--acc),var(--acc2));box-shadow:0 0 12px var(--acc);bottom:auto;height:calc(var(--p,0)*(100% - 24px))}
  .sg{position:relative;border:1px solid transparent;background:none;padding:14px 16px;margin:4px 0;opacity:.4;transform:none!important;box-shadow:none!important;gap:6px;transition:opacity .5s,background .5s,border-color .5s}
  .sg.on,.sg.done{opacity:.4;border-color:transparent;background:none}
  .sg.lit{opacity:1}.sg.lit:last-child,.sg.lit:has(+.sg:not(.lit)){background:#151518;border-color:var(--line)}
  .sg .mk{display:none}
- .sg::before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:50%;border:2px solid #3a3a40;background:var(--bg);transition:all .4s}
- .sg.lit::before{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,77,46,.15),0 0 14px var(--acc)}
+ .stsvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+ .stsvg path{fill:none;stroke-linecap:round;stroke-linejoin:round}.stsvg .base{stroke:#2e2e34;stroke-width:1.6}.stsvg .glow{stroke:var(--acc);stroke-width:7;opacity:.3;filter:blur(4px)}.stsvg .liq{stroke:url(#stg);stroke-width:2.4}
+ .stsvg .hd{fill:#fff4ea;filter:drop-shadow(0 0 5px #ff8a4d) drop-shadow(0 0 12px #ff4d2e);transition:opacity .3s}.stsvg .hd.off{opacity:0}
+ .stsvg .core{fill:var(--acc);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2);transition:opacity .5s,transform .6s var(--ease);filter:drop-shadow(0 0 6px var(--acc))}.stsvg .core.on{opacity:1;transform:none}
  .sg b{font:700 22px/1.15 var(--body);text-transform:none}.sg p{font-size:15px}
  /* pricing: swipe one plan at a time */
  .prc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(50% - 50vw);padding:6px 9vw 10px;scrollbar-width:none;max-width:none}.prc::-webkit-scrollbar{display:none}
@@ -919,10 +919,28 @@ if(MOB){
  const bio=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
  $$('.stk .bgv').forEach(v=>bio.observe(v));
  // collapsible cards in Why block
- // process timeline progress
- const stg=$('#stages');const pr=()=>{const r=stg.getBoundingClientRect(),mid=innerHeight*.6;stg.style.setProperty('--p',Math.max(0,Math.min(1,(mid-r.top)/r.height)).toFixed(3));
-  $$('#stages .sg').forEach(g=>{const q=g.getBoundingClientRect();g.classList.toggle('lit',q.top<mid)});};
- addEventListener('scroll',pr,{passive:true});pr();
+ // process timeline: liquid line that splits around each circle
+ (function(){const stg=$('#stages'),steps=[...stg.querySelectorAll('.sg')],NS='http://www.w3.org/2000/svg';const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','stsvg');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<defs><linearGradient id="stg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#ff3d1f"/><stop offset="1" stop-color="#ffb35a"/></linearGradient></defs><path class="base a0"/><path class="base b0"/><path class="glow a1"/><path class="glow b1"/><path class="liq a2"/><path class="liq b2"/>'+steps.map(()=>'<circle class="core" r="3.6"/>').join('')+'<circle class="hd h1 off" r="3"/><circle class="hd h2 off" r="3"/>';
+  stg.appendChild(svg);const q=c=>svg.querySelector(c);let len=1,marks=[],cur=0,tgt=0;
+  function build(){const W=stg.offsetWidth,H=stg.offsetHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);q('#stg').setAttribute('y2',H);
+   const cx=11,rr=10,f=12,k=6,th=Math.PI/3;let A='',B='',ms=[];
+   const C=steps.map(g=>g.offsetTop+27);
+   const pt=(cy,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];
+   C.forEach((cy,i)=>{if(!i){A+=`M${cx} ${Math.max(0,cy-rr-f-24)}`;B+=A}
+    const a1=-Math.PI/2-th*.5,a2=-3*Math.PI/2+th*.5,P=pt(cy,a1),Q=pt(cy,a2),d1=[Math.sin(a1),-Math.cos(a1)],d2=[Math.sin(a2),-Math.cos(a2)];
+    const L1=`L${cx} ${cy-rr-f}C${cx} ${cy-rr-f*.35} ${P[0]-d1[0]*k} ${P[1]-d1[1]*k} ${P[0]} ${P[1]}A${rr} ${rr} 0 0 0 ${Q[0]} ${Q[1]}C${Q[0]+d2[0]*k} ${Q[1]+d2[1]*k} ${cx} ${cy+rr+f*.35} ${cx} ${cy+rr+f}`;
+    const R1=`L${cx} ${cy-rr-f}C${cx} ${cy-rr-f*.35} ${2*cx-(P[0]-d1[0]*k)} ${P[1]-d1[1]*k} ${2*cx-P[0]} ${P[1]}A${rr} ${rr} 0 0 1 ${2*cx-Q[0]} ${Q[1]}C${2*cx-(Q[0]+d2[0]*k)} ${Q[1]+d2[1]*k} ${cx} ${cy+rr+f*.35} ${cx} ${cy+rr+f}`;
+    A+=L1;B+=R1;ms.push(A);const c=svg.querySelectorAll('.core')[i];c.setAttribute('cx',cx);c.setAttribute('cy',cy)});
+   ['a0','a1','a2'].forEach(x=>q('.'+x).setAttribute('d',A));['b0','b1','b2'].forEach(x=>q('.'+x).setAttribute('d',B));
+   len=q('.a2').getTotalLength();const tmp=document.createElementNS(NS,'path');svg.appendChild(tmp);marks=ms.map(d=>{tmp.setAttribute('d',d);return tmp.getTotalLength()/len});tmp.remove();
+   ['.a1','.a2','.b1','.b2'].forEach(x=>{const p=q(x),l=p.getTotalLength();p.dataset.len=l;p.style.strokeDasharray=l+' '+l});draw(cur)}
+  function draw(p){[['.a2','.a1','.h1'],['.b2','.b1','.h2']].forEach(([l,g,h])=>{const L=+q(l).dataset.len;q(l).style.strokeDashoffset=q(g).style.strokeDashoffset=L*(1-p);const hd=q(h);
+    if(p>.003&&p<.997){const t=q(l).getPointAtLength(L*p);hd.setAttribute('cx',t.x);hd.setAttribute('cy',t.y);hd.classList.remove('off')}else hd.classList.add('off')});
+   svg.querySelectorAll('.core').forEach((c,i)=>{const on=p>=marks[i]-.003;c.classList.toggle('on',on);steps[i].classList.toggle('lit',p>=marks[i]-(marks[0]*.9))})}
+  function target(){const r=stg.getBoundingClientRect(),mid=innerHeight*.62;tgt=Math.max(0,Math.min(1,(mid-r.top)/r.height))}
+  (function loop(){cur+=(tgt-cur)*.08;if(Math.abs(tgt-cur)<.0005)cur=tgt;draw(cur);requestAnimationFrame(loop)})();
+  addEventListener('scroll',target,{passive:true});addEventListener('resize',()=>{build();target()});build();target();setTimeout(build,1500)})();
 }
 /* mobile menu */
 const nav=document.querySelector('nav'),burg=$('#burg');burg.addEventListener('click',()=>{const o=nav.classList.toggle('op');burg.setAttribute('aria-expanded',o)});
