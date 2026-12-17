@@ -606,8 +606,10 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
  /* anatomy */
  .aph{display:none}.anat2{display:block}
  .anat{padding:18px;border-radius:22px}.anat .top{justify-content:center;flex-direction:column;align-items:center;text-align:center}
- .bts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:18px -18px 0;padding:0 12% 6px;scrollbar-width:none}.bts::-webkit-scrollbar{display:none}
- .bt{flex:0 0 76%;scroll-snap-align:center;scroll-snap-stop:always;text-align:center;transform:none!important}.bt b{font-size:24px}.bt p{font-size:14.5px}
+ .anat .bts{display:grid;grid-template-columns:1fr;gap:2px;margin-top:14px}
+ .bt{display:grid;grid-template-columns:62px 1fr;align-items:baseline;gap:2px 10px;padding:9px 12px;border-radius:12px;border:1px solid transparent;background:none;text-align:left;transform:none!important;transition:background .4s,border-color .4s}
+ .bt .k{grid-row:span 2;font-size:12px}.bt b{font:700 15px/1.2 var(--body);text-transform:none;margin:0}.bt p{font-size:13px;line-height:1.35;color:var(--mute)}
+ .bt.on{background:color-mix(in srgb,var(--c) 10%,transparent);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
  /* work: format cards with video background */
  .stacks{grid-template-columns:1fr;gap:12px}
  .stk{position:relative;overflow:hidden;min-height:150px;padding:0;display:flex;align-items:flex-end;justify-content:center;border-radius:22px;transform:none!important}
@@ -925,7 +927,7 @@ if(MOB){
   stg.appendChild(svg);const q=c=>svg.querySelector(c);let len=1,marks=[],cur=0,tgt=0;
   function build(){const W=stg.offsetWidth,H=stg.offsetHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);q('#stg').setAttribute('y2',H);
    const cx=11,rr=10,f=12,k=6,th=Math.PI/3;let A='',B='',ms=[];
-   const C=steps.map(g=>g.offsetTop+27);
+   const C=steps.map(g=>g.offsetTop+g.offsetHeight/2);
    const pt=(cy,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];
    C.forEach((cy,i)=>{if(!i){A+=`M${cx} ${Math.max(0,cy-rr-f-24)}`;B+=A}
     const a1=-Math.PI/2-th*.5,a2=-3*Math.PI/2+th*.5,P=pt(cy,a1),Q=pt(cy,a2),d1=[Math.sin(a1),-Math.cos(a1)],d2=[Math.sin(a2),-Math.cos(a2)];
