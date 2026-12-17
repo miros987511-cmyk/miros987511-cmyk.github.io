@@ -561,9 +561,11 @@ const ALL=FM.flatMap(f=>f.it.map(i=>({v:i[0],w:f.ar=='16:9'})));
 /* hero wall */
 const V9=ALL.filter(a=>!a.w).map(a=>a.v);
 const cw=small?120:Math.min(210,Math.max(120,innerWidth*.12)),ncol=Math.ceil(innerWidth*2.5/(cw+16))+1,wall=$('#wall');let k0=0;
-wall.innerHTML=Array.from({length:ncol},(_,c)=>{const tiles=Array.from({length:5},(_,r)=>V9[(c*3+r*2+k0)%V9.length]);const vid=!small&&c%3==1;
- const html=tiles.map((v,r)=>`<div>${(vid&&r<2)||(small&&c%3==1&&r==0)?`<video src="m/${v}_loop.mp4" poster="m/${v}.jpg" autoplay muted loop playsinline></video>`:`<img src="m/${v}.jpg" alt="">`}</div>`).join('');
+wall.innerHTML=Array.from({length:ncol},(_,c)=>{const tiles=Array.from({length:5},(_,r)=>V9[(c*3+r*2+k0)%V9.length]);
+ const html=tiles.map(v=>`<div><video data-src="m/h_${v}.mp4" poster="m/${v}.jpg" muted loop playsinline preload="none"></video></div>`).join('');
  return `<div class="col${c%2?' dn':''}" style="--s:${55+((c*13)%5)*9}s">${html}${html}</div>`}).join('');
+const wio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'80px'});
+$$('#wall video').forEach(v=>wio.observe(v));
 
 /* now streaming + rotating niche */
 const NOW=FM[0].it;let ni=0,nT=0;const nowv=$('#nowv');
