@@ -644,14 +644,14 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
     <p class="fnote" id="fst" role="status" aria-live="polite"><span>We use these details only to reply to you.</span> <a href="privacy.html">Privacy</a></p>
   </form>
   <div class="brief sent" id="sent" tabindex="-1" hidden><b>Brief sent. Thank you.</b><p>We reply by email within 24 hours.</p></div>
-  <div class="brief sent" id="fail" tabindex="-1" hidden><b>The form did not go through.</b><p>Your text is safe. Send it from your own email instead.</p><div class="ctas2"><a class="btn p" id="fmail" href="mailto:miros987511@gmail.com">Open in my email</a><button class="btn" type="button" id="fcopy">Copy the text</button></div></div>
+  <div class="brief sent" id="fail" tabindex="-1" hidden><b>The form did not go through.</b><p>Your text is safe. Send it from your own email instead.</p><div class="ctas2"><a class="btn p" id="fmail" href="mailto:myroslav@reveonstudio.com">Open in my email</a><button class="btn" type="button" id="fcopy">Copy the text</button></div></div>
   <div class="next" data-r>
     <div><span class="mono k">Within 24h</span><b>We reply</b><p>Questions about your product, buyer and claims.</p></div>
     <div><span class="mono k">Day 1–2</span><b>Research &amp; ideas</b><p>A competitor scan and three series ideas. You pick one.</p></div>
     <div><span class="mono k">Day 5</span><b>Pilot delivered</b><p>Up to 5 minutes of video in different formats. Then decide.</p></div>
   </div>
   <div class="crow" data-r>
-    <div class="crw"><div><span class="k mono">Email</span><a class="v" id="em" href="mailto:miros987511@gmail.com">miros987511@gmail.com</a></div><button class="copy" type="button" data-c="em">Copy</button></div>
+    <div class="crw"><div><span class="k mono">Email</span><a class="v" id="em" href="mailto:myroslav@reveonstudio.com">myroslav@reveonstudio.com</a></div><button class="copy" type="button" data-c="em">Copy</button></div>
     <div class="crw"><div><span class="k mono">Studio</span><span class="v">Warsaw · working with US brands</span></div></div>
   </div>
 </div></section>
@@ -749,7 +749,7 @@ footer{padding:clamp(48px,6vw,80px) 0 calc(24px + env(safe-area-inset-bottom,0px
   <div><span class="mono k">Studio</span><p>AI video production for brands. Warsaw, working with US teams.</p></div>
   <div><span class="mono k">Explore</span><p><a href="#work">Work</a><br><a href="#who">Why series</a><br><a href="#how">Process</a><br><a href="#pricing">Pricing</a></p></div>
   <div><span class="mono k">Formats</span><p>Mini-drama series · UGC ads<br>3D product films · Animation<br>Game worlds · Cinematic</p></div>
-  <div><span class="mono k">Contact</span><p><a href="mailto:miros987511@gmail.com">miros987511@gmail.com</a></p><a class="btn p" href="#contact" style="margin-top:12px">Start a pilot <i>→</i></a></div>
+  <div><span class="mono k">Contact</span><p><a href="mailto:myroslav@reveonstudio.com">myroslav@reveonstudio.com</a></p><a class="btn p" href="#contact" style="margin-top:12px">Start a pilot <i>→</i></a></div>
 </div>
 <div class="giant" aria-hidden="true">REVEON<span>.</span></div>
 <div class="fbot"><span>© 2026 REVEON</span><span>Selected client work</span><a href="privacy.html">Privacy</a></div></div></footer>
@@ -928,7 +928,7 @@ $$('#faq .acl').forEach(l=>l.addEventListener('click',e=>{const h=e.target.close
 $('#orb').addEventListener('click',()=>{const f=$('#brief');f.hidden=false;$('#fn').focus();f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
 function copy(t,msg){navigator.clipboard.writeText(t).then(()=>toast(msg)).catch(()=>toast('Select the text and copy it'))}
 $$('.copy').forEach(b=>b.addEventListener('click',()=>copy($('#'+b.dataset.c).textContent,'Email copied')));
-const MAIL='miros987511@gmail.com',briefText=()=>`Brief for REVEON\nName: ${$('#fn').value}\nEmail: ${$('#fe').value}\nBrand: ${$('#fb').value}\nNeed: ${$('#fs').value}\n\n${$('#fd').value}`;
+const MAIL='myroslav@reveonstudio.com',briefText=()=>`Brief for REVEON\nName: ${$('#fn').value}\nEmail: ${$('#fe').value}\nBrand: ${$('#fb').value}\nNeed: ${$('#fs').value}\n\n${$('#fd').value}`;
 const showBox=id=>{const b=$(id);b.hidden=false;b.focus();b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
 $('#brief').addEventListener('submit',async e=>{e.preventDefault();const go=$('#fgo');if(go.disabled||$('#fh').value)return;
  go.disabled=true;$('#fail').hidden=true;const lbl=go.innerHTML;go.textContent='Sending…';
